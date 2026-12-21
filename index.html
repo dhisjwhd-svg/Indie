@@ -3,102 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIKHA — little corner of the internet</title>
+<title>LIKHA</title>
 <style>
-:root{--ink:#302b32;--paper:#fffdf8;--pink:#f4dce5;--lav:#e8e3f4;--line:#4b414a;--muted:#766c76;--shadow:5px 5px 0 #4b414a}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#eee9e6;color:var(--ink);font-family:Verdana,Arial,sans-serif}
-body{min-height:100vh}
-button{font:inherit}
-#landing{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;animation:arrive .7s ease both}
-.art-side{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,5rem)}
-.manga-panel{width:min(78%,510px);height:min(78vh,680px);position:relative;transform:rotate(-4deg);border:10px solid #171717;background:#fff;box-shadow:13px 14px 0 #171717;overflow:hidden}
-.manga-panel img{width:100%;height:100%;display:block;object-fit:cover}
+html,body{margin:0;min-height:100%;background:#fff}
+body{min-height:100vh;color:#151515;font-family:Arial,Helvetica,sans-serif}
+#landing{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;animation:landingEnter .75s cubic-bezier(.2,.75,.25,1) both}
+.art-side{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,5rem);overflow:hidden}
+.manga-panel{width:min(78%,510px);height:min(78vh,680px);position:relative;transform:rotate(-4deg);border:clamp(7px,1.1vw,12px) solid #171717;background:#fff;box-shadow:13px 14px 0 #171717;overflow:hidden}
+.manga-panel:before{content:"";position:absolute;inset:0;border:2px solid rgba(255,255,255,.85);z-index:1;pointer-events:none}
+.manga-panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .title-side{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(2rem,7vw,7rem)}
-h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spacing:-.095em;font-weight:900}
-.enter{min-width:150px;padding:15px 27px;border:2px solid #171717;background:#fff;color:#171717;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 #171717;transition:.2s}
-.enter:hover{background:#171717;color:#fff;transform:translate(2px,2px);box-shadow:2px 2px 0 #171717}
-#site-shell{display:none;min-height:100vh;padding:26px 16px 60px;background-color:#f4eff0;background-image:radial-gradient(#d9cbd2 1px,transparent 1px);background-size:13px 13px}
+h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spacing:-.095em;font-weight:800}
+.enter{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:15px 27px;border:2px solid #171717;background:#fff;color:#171717;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.enter:hover{background:#171717;color:#fff;transform:translateY(-3px)}
+.enter:focus-visible{outline:3px solid #777;outline-offset:6px}
+#blank-view{display:none;min-height:100vh;width:100%;background:#fff}
 body.entered #landing{display:none}
-body.entered #site-shell{display:block;animation:arrive .55s ease both}
-.site-wrap{width:min(100%,1000px);margin:auto}
-.site-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px;font-size:10px;font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
-.site-topline span:last-child{color:var(--muted)}
-.site-frame{border:2px solid var(--line);background:var(--paper);box-shadow:8px 8px 0 #bdaeb7;padding:12px}
-.banner{height:165px;position:relative;overflow:hidden;border:2px solid var(--line);background:repeating-linear-gradient(135deg,#f2dce5 0 22px,#e8e2f3 22px 44px,#f8edcf 44px 66px)}
-.banner:before,.banner:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;color:#fff9f4;font-size:27px;letter-spacing:22px;white-space:nowrap;transform:rotate(-8deg)}
-.banner:before{top:20px;left:8px}.banner:after{bottom:14px;right:4px}
-.banner-title{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.banner-title strong{font-family:Georgia,serif;font-size:clamp(2.4rem,7vw,5rem);font-weight:normal;letter-spacing:.04em;text-shadow:2px 2px #fff}
-.banner-title small{display:block;margin-top:5px;font-size:10px;font-weight:bold;letter-spacing:.25em;text-transform:uppercase}
-.site-nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0 13px;border-bottom:1px dashed #b9aab2}
-.site-nav a{padding:6px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:10px;font-weight:bold;letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
-.site-nav a:hover{background:var(--pink)}
-.content-grid{display:grid;grid-template-columns:245px minmax(0,1fr);gap:13px;padding-top:13px}
-.left-column,.right-column{display:flex;flex-direction:column;gap:13px;min-width:0}
-.box{border:1.5px solid var(--line);background:#fff;padding:10px;box-shadow:3px 3px 0 #e4d6dd;min-width:0}
-.box-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px -10px 10px;padding:8px 10px;border-bottom:1.5px solid var(--line);background:var(--pink);font-family:Georgia,serif;font-size:17px;font-weight:bold}
-.box-heading span{font-family:Verdana,sans-serif;font-size:9px;font-weight:normal;letter-spacing:.1em;text-transform:uppercase}
-.profile-row{display:flex;gap:10px;align-items:center}
-.pfp{width:84px;height:84px;flex:0 0 84px;display:grid;place-items:center;border:2px solid var(--line);background:linear-gradient(145deg,#f6dce8,#e8e3f4);font-family:Georgia,serif;font-size:13px;text-align:center}
-.profile-name{font-family:Georgia,serif;font-size:22px;font-weight:bold}
-.profile-sub{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}
-.small-copy{font-size:11px;line-height:1.7}
-.info-list{display:grid;grid-template-columns:75px 1fr;gap:6px 8px;font-size:10px;line-height:1.5}
-.info-list b{color:#8c6276}
-.scroll-box{height:180px;overflow-y:auto;overscroll-behavior:contain;padding-right:5px;scrollbar-color:#c9aebc #f7f1f4;scrollbar-width:thin}
-.scroll-box.tall{height:245px}
-.scroll-item{padding:8px 0;border-bottom:1px dashed #d8cbd1;font-size:11px;line-height:1.6}
-.scroll-item:first-child{padding-top:0}
-.scroll-item:last-child{border-bottom:0}
-.scroll-item strong{display:block;font-family:Georgia,serif;font-size:14px}
-.placeholder{color:#8b7b85;font-style:italic}
-.link-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.link-chip{display:block;padding:8px;border:1px solid #9e8995;background:#fbf5f8;color:var(--ink);font-size:10px;font-weight:bold;text-align:center;text-decoration:none}
-.link-chip:hover{background:var(--lav)}
-.video-placeholder{height:110px;display:grid;place-items:center;border:1px dashed #a895a0;background:linear-gradient(135deg,#f7e8ee,#efebf7);color:#776875;font-family:Georgia,serif;font-size:13px;text-align:center}
-.site-footer{padding:15px 0 3px;color:var(--muted);font-size:9px;letter-spacing:.1em;text-align:center;text-transform:uppercase}
-.stamp{display:inline-block;margin-top:9px;padding:4px 7px;border:1px solid #a98b9b;background:#fbf0f5;color:#785b6c;font-size:9px;font-weight:bold;letter-spacing:.08em;transform:rotate(-2deg)}
-@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:680px){#landing{grid-template-columns:1fr;grid-template-rows:54vh 46vh}.art-side{min-height:0;height:54vh;padding:1.5rem}.manga-panel{width:min(72%,360px);height:46vh;max-height:430px}.title-side{min-height:0;height:46vh;align-items:center;text-align:center;padding:1.5rem}h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}.content-grid{grid-template-columns:1fr}.banner{height:130px}.left-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}.left-column .profile-box{grid-column:1/-1}}
-@media(max-width:390px){.left-column{display:flex}.site-frame{padding:8px}.banner{height:115px}}
-@media(prefers-reduced-motion:reduce){#landing,body.entered #site-shell{animation:none}.enter{transition:none}}
+body.entered #blank-view{display:block}
+@keyframes landingEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ #landing{grid-template-columns:1fr;grid-template-rows:54vh 46vh}
+ .art-side{min-height:0;height:54vh;padding:1.5rem}
+ .manga-panel{width:min(72%,360px);height:46vh;max-height:430px}
+ .title-side{min-height:0;height:46vh;align-items:center;text-align:center;padding:1.5rem}
+ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){#landing{animation:none}.enter{transition:none}}
 </style>
 </head>
 <body>
 <main id="landing">
- <section class="art-side" aria-label="Manga-style image panel"><div class="manga-panel"><img src="assets/photos/IMG_0630.jpeg" alt=""></div></section>
- <section class="title-side"><h1>LIKHA</h1><button class="enter" id="enter-button" type="button">Enter</button></section>
+ <section class="art-side" aria-label="Manga-style image panel">
+  <div class="manga-panel"><img src="assets/photos/IMG_0630.jpeg" alt=""></div>
+ </section>
+ <section class="title-side">
+  <h1>LIKHA</h1>
+  <button class="enter" id="enter-button" type="button">Enter</button>
+ </section>
 </main>
-<main id="site-shell" aria-label="LIKHA personal website">
- <div class="site-wrap">
-  <div class="site-topline"><span>✿ personal homepage ✿</span><span>an internet daydream / est. 2026</span></div>
-  <div class="site-frame">
-   <header class="banner"><div class="banner-title"><div><strong>LIKHA</strong><small>a little corner of the internet</small></div></div></header>
-   <nav class="site-nav" aria-label="Main navigation"><a href="#about">about</a><a href="#updates">updates</a><a href="#watch">watch</a><a href="#links">links</a><a href="#extras">extras</a></nav>
-   <div class="content-grid">
-    <aside class="left-column">
-     <section class="box profile-box" id="about"><div class="box-heading">the owner <span>profile card</span></div><div class="profile-row"><div class="pfp" aria-label="Profile picture placeholder">YOUR<br> PFP</div><div><div class="profile-name">Your Name</div><div class="profile-sub">your title / little introduction<br>✧ online in my own world</div></div></div><div class="stamp">WELCOME, YOU!</div></section>
-     <section class="box"><div class="box-heading">a bit about me</div><div class="small-copy placeholder">Write a little intro here. Your interests, what you make, what you love, or whatever you want visitors to know.</div></section>
-     <section class="box"><div class="box-heading">quick facts</div><div class="info-list"><b>currently</b><span class="placeholder">your current thing</span><b>likes</b><span class="placeholder">music, art, late nights...</span><b>mood</b><span class="placeholder">dreamy / curious</span><b>status</b><span>✿ wandering around</span></div></section>
-    </aside>
-    <div class="right-column">
-     <section class="box" id="updates"><div class="box-heading">the little journal <span>scroll inside ↓</span></div><div class="scroll-box tall"><div class="scroll-item"><strong>Welcome to my page!</strong><span class="placeholder">This is your space for notes, updates, mini blog posts, and random thoughts. Replace this with your first entry.</span></div><div class="scroll-item"><strong>Another little update</strong><span class="placeholder">A second post can go here. Newest updates can sit at the top.</span></div><div class="scroll-item"><strong>From the archives</strong><span class="placeholder">Old memories, currently-favorites, playlists, and more.</span></div></div></section>
-     <section class="box" id="watch"><div class="box-heading">watch / listen <span>media shelf</span></div><div class="scroll-box"><div class="scroll-item"><div class="video-placeholder">video or music embed goes here ✧</div><strong>featured video</strong><span class="placeholder">Add a YouTube link or an embedded video.</span></div><div class="scroll-item"><div class="video-placeholder">another media window</div><strong>another favorite</strong><span class="placeholder">More videos, playlists, or clips can live here.</span></div></div></section>
-     <section class="box" id="links"><div class="box-heading">elsewhere on the web</div><div class="link-list"><a class="link-chip" href="#links">your link ↗</a><a class="link-chip" href="#links">your socials ↗</a><a class="link-chip" href="#links">your work ↗</a><a class="link-chip" href="#links">favorite place ↗</a></div><p class="small-copy placeholder">These are starter buttons. We can connect each one to your real pages.</p></section>
-     <section class="box" id="extras"><div class="box-heading">little extras</div><div class="scroll-box"><div class="scroll-item"><strong>Currently into</strong><span class="placeholder">Songs, shows, books, games, art, or anything you want to share.</span></div><div class="scroll-item"><strong>Guestbook / notes</strong><span class="placeholder">A future spot for visitor messages, tiny graphics, and fun widgets.</span></div></div></section>
-    </div>
-   </div>
-   <footer class="site-footer">made with care & a little html magic · thanks for stopping by ✿</footer>
-  </div>
- </div>
-</main>
+<main id="blank-view" aria-label="Blank white page"></main>
 <script>
 (function(){
  "use strict";
  document.getElementById("enter-button").addEventListener("click",function(){
   document.body.classList.add("entered");
-  document.title="LIKHA — little corner of the internet";
+  document.title="LIKHA";
   window.scrollTo({top:0,behavior:"auto"});
  });
 })();
