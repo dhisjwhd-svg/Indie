@@ -25,6 +25,8 @@ h1{color:#b85a36;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .profile-panel:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.8);pointer-events:none}
 .profile-banner{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.06) saturate(.9)}
 .profile-avatar{position:absolute;z-index:2;left:24px;bottom:-52px;width:116px;aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #171717;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 0 0 2px #e8e8e8;object-fit:cover;overflow:hidden}
+.profile-rectangle{width:min(12in,calc(100vw - 36px));height:4in;margin-top:82px;border:3px solid #171717;background:#fff;box-shadow:7px 8px 0 #171717;transform:rotate(.25deg)}
+
 body.entered #landing{display:none}
 body.entered #blank-view{display:block}
 @media(max-width:700px){
@@ -62,6 +64,7 @@ body.entered #blank-view{display:block}
    <img class="profile-banner" src="assets/photos/C1174BA4-2CBA-4841-9258-2A46CEDF41D3.gif" alt="Animated vinyl record banner">
    <img class="profile-avatar" src="https://raw.githubusercontent.com/dhisjwhd-svg/Niche/main/assets/anime-girl-winking-portrait.jpg" alt="Moon D. Flower profile artwork">
   </div>
+  <div class="profile-rectangle" aria-label="Blank 12-inch by 4-inch rectangle"></div>
  </section>
 </main>
 <script>
