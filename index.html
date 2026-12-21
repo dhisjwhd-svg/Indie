@@ -18,7 +18,21 @@ h1{color:#b85a36;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .enter{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:15px 27px;border:2px solid #171717;background:#fff;color:#171717;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .enter:hover{background:#171717;color:#fff;transform:translateY(-3px)}
 .enter:focus-visible{outline:3px solid #777;outline-offset:6px}
-#blank-view{display:none;min-height:100vh;width:100%;background:#fff}\n#blank-view .banner{display:block;width:100%;height:clamp(190px,32vw,360px);object-fit:cover;object-position:center}
+#blank-view{display:none;min-height:100vh;width:100%;background:#fff;padding:clamp(28px,5vw,64px) clamp(18px,4vw,52px)}
+.profile-wrap{width:min(100%,820px);margin:0 auto 0 0}
+.profile-panel{position:relative;width:min(100%,720px);aspect-ratio:2.55/1;padding:8px;border:4px solid #171717;background:#fff;box-shadow:10px 11px 0 #171717;transform:rotate(-.5deg);isolation:isolate}
+.profile-panel:before{content:"";position:absolute;inset:8px;z-index:1;pointer-events:none;background-image:radial-gradient(#171717 0.65px,transparent 0.8px);background-size:5px 5px;opacity:.14;mix-blend-mode:multiply}
+.profile-panel:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.8);pointer-events:none}
+.profile-banner{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.06) saturate(.9)}
+.profile-avatar{position:absolute;z-index:2;left:24px;bottom:-52px;width:116px;aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #171717;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 0 0 2px #e8e8e8}
+body.entered #landing{display:none}
+body.entered #blank-view{display:block}
+@media(max-width:700px){
+ #blank-view{padding:25px 17px}
+ .profile-panel{width:100%;aspect-ratio:2.35/1;padding:6px;border-width:3px;box-shadow:7px 8px 0 #171717}
+ .profile-panel:before{inset:6px;background-size:4px 4px}
+ .profile-avatar{left:16px;bottom:-42px;width:92px;border-width:4px}
+}
 body.entered #landing{display:none}
 body.entered #blank-view{display:block}
 @keyframes landingEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -45,7 +59,7 @@ body.entered #blank-view{display:block}
 <main id="blank-view" aria-label="Profile page">
  <section class="profile-wrap" aria-label="Profile banner">
   <div class="profile-panel">
-   <img class="profile-banner" src="assets/photos/IMG_0630.jpeg" alt="Profile banner photo">
+   <img class="profile-banner" src="assets/photos/C1174BA4-2CBA-4841-9258-2A46CEDF41D3.gif" alt="Animated vinyl record banner">
    <div class="profile-avatar" aria-label="Blank profile picture"></div>
   </div>
  </section>
