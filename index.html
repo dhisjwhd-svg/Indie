@@ -71,8 +71,6 @@ body.entered #landing{display:none}body.entered #site{display:block}
 .guest-note{font-size:12px;line-height:1.55;margin:0}
 .footer{text-align:center;padding:18px 8px 4px;color:var(--muted);font:10px var(--mono);letter-spacing:.04em}
 .footer a{color:var(--rust)}
-#back-top{position:fixed;right:16px;bottom:16px;background:var(--ink);color:var(--paper2);border:1px solid var(--paper2);padding:10px 13px;font:11px var(--mono);cursor:pointer;box-shadow:3px 3px 0 var(--rust2);opacity:0;pointer-events:none;transition:.2s}
-#back-top.visible{opacity:1;pointer-events:auto}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:900px){.layout{grid-template-columns:175px minmax(0,1fr)}.right-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.right-column .panel:first-child{grid-row:span 2}.right-column .mini-gallery img{height:125px}}
 @media(max-width:620px){.site-banner{height:190px;margin-bottom:14px}.banner-title{left:17px;bottom:17px}.banner-title h1{font-size:4.2rem}.banner-title p{font-size:9px}#landing{grid-template-columns:1fr;grid-template-rows:53svh 47svh}.art-side{min-height:0;height:53svh;padding:18px}.manga-panel{height:44svh;width:min(70%,340px);border-width:7px}.title-side{min-height:0;height:47svh;align-items:center;text-align:center;padding:12px}.title-side h1{font-size:clamp(4.5rem,20vw,7rem);margin:17px 0 25px}.layout{grid-template-columns:1fr}.left-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))}.main-column{grid-row:1}.left-column{grid-row:2}.right-column{grid-row:3;grid-column:auto}.right-column .panel:first-child{grid-row:auto}.hero{grid-template-columns:1fr 115px;padding:12px}.hero-image{height:140px}.feature-grid{grid-template-columns:1fr 1fr}#site{padding:8px}.site-shell{padding:11px}.top-note{max-width:135px;font-size:9px}}
@@ -175,7 +173,6 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
   <footer class="footer">LIKHA · an independent web space · made with ♡ <a href="#home">back to the top ↑</a></footer>
  </div>
 </main>
-<button id="back-top" type="button" aria-label="Back to top">↑ TOP</button>
 <script>
 (()=>{"use strict";
  const enter=document.getElementById("enter-button");
@@ -190,9 +187,6 @@ const navLinks=[...document.querySelectorAll(".nav-list a")];
   },{rootMargin:"-18% 0px -62% 0px",threshold:0});
   sections.forEach(section=>observer.observe(section));
  }
- const topButton=document.getElementById("back-top");
- window.addEventListener("scroll",()=>topButton.classList.toggle("visible",window.scrollY>360),{passive:true});
- topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 })();
 </script>
 </body>
