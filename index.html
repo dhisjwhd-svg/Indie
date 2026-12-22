@@ -85,9 +85,37 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
  h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 }
 @media(prefers-reduced-motion:reduce){#landing{animation:none}.enter{transition:none}}
+
+/* Welcome note */
+.welcome-backdrop{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(34,27,20,.28);backdrop-filter:blur(5px)}
+.welcome-backdrop.show{display:grid;animation:welcomeFade .35s ease both}
+.welcome-card{position:relative;width:min(100%,390px);padding:27px 25px 22px;border:1px solid #8c674b;border-radius:5px;background:linear-gradient(145deg,#fffdf7,#eee3d1);color:#493628;box-shadow:0 18px 55px rgba(39,26,16,.24),inset 0 0 0 5px rgba(255,255,255,.65)}
+.welcome-card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(147,104,68,.3);pointer-events:none}
+.welcome-kicker{position:relative;margin:0 0 9px;color:#a66c4c;font:700 9px/1.5 monospace;letter-spacing:.24em;text-transform:uppercase}
+.welcome-title{position:relative;margin:0;color:#6e4937;font:900 clamp(27px,7vw,35px)/1.08 "Fraunces",Georgia,serif;letter-spacing:-.055em;text-shadow:1px 2px 0 rgba(151,105,72,.13)}
+.welcome-copy{position:relative;margin:13px 0 19px;color:#79634f;font:italic 12px/1.6 Georgia,serif;letter-spacing:.035em}
+.welcome-actions{position:relative;display:flex;gap:10px}
+.welcome-actions button{flex:1;padding:11px 15px;border:1px solid #76543d;border-radius:3px;background:#78533c;color:#fff8ec;font:700 10px monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s}
+.welcome-actions button:hover{transform:translateY(-2px);background:#513b2d}
+.welcome-actions .welcome-no{background:transparent;color:#78533c}
+.welcome-actions .welcome-no:hover{background:#eadcc9}
+.radio-playlist{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.radio-song{border:1px solid rgba(65,48,31,.55);border-radius:3px;padding:7px 9px;background:rgba(255,249,235,.5);color:#4b3928;font:9px monospace;cursor:pointer}
+.radio-song.active{background:#4b3928;color:#fff3dc}
+.radio-embed{display:block;width:100%;height:152px;margin-top:12px;border:0;border-radius:4px;background:#25241f}
+@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
+
 </style>
 </head>
 <body>
+<div class="welcome-backdrop" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+ <div class="welcome-card">
+  <p class="welcome-kicker">✳ a little corner of the internet</p>
+  <h2 class="welcome-title" id="welcome-title">Welcome to my indie web!</h2>
+  <p class="welcome-copy">Want to listen to some of my favorite music?</p>
+  <div class="welcome-actions"><button id="welcome-yes" type="button">Yes, play</button><button class="welcome-no" id="welcome-no" type="button">No, thanks</button></div>
+ </div>
+</div>
 <main id="landing">
  <section class="art-side" aria-label="Manga-style image panel">
   <div class="manga-panel"><img src="assets/photos/IMG_0630.jpeg" alt=""></div>
@@ -112,75 +140,65 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
    <div class="vintage-radio">
     <div class="radio-top"><span class="radio-brand">LIKHA RADIO</span><span class="radio-status">FM · 88—108</span></div>
     <div class="radio-face">
-     <div class="radio-tuning"><div class="radio-frequency"><span>88</span><span>92</span><span>98</span><span>104</span><span>108</span></div><div class="radio-window"></div><div class="radio-station">NIGHT JAZZ · TOKYO</div></div>
+     <div class="radio-tuning"><div class="radio-frequency"><span>88</span><span>92</span><span>98</span><span>104</span><span>108</span></div><div class="radio-window"></div><div class="radio-station" id="radio-station">NIGHT JAZZ · TOKYO</div></div>
      <div class="radio-speaker" aria-hidden="true"></div>
     </div>
     <div class="radio-controls">
-     <button class="radio-play" id="radio-play" type="button" aria-label="Play Cleopatra's Dream">▶</button>
-     <div class="radio-track"><strong>Cleopatra's Dream</strong><span>BOHEMIANVOODOO · AROMATIC</span></div>
      <span class="radio-knob" aria-hidden="true"></span>
+     <div class="radio-track"><strong id="radio-title">Cleopatra's Dream</strong><span id="radio-artist">BOHEMIANVOODOO · AROMATIC</span></div>
     </div>
-    <div class="radio-bottom"><span><i class="radio-led"></i><span id="radio-state">STANDBY</span></span><span>STEREO · 2014</span></div>
+    <div class="radio-bottom"><span><i class="radio-led"></i><span id="radio-state">CHOOSE A SONG BELOW</span></span><span>STEREO · LIKHA</span></div>
    </div>
-   <iframe class="radio-player" id="radio-player" title="Cleopatra's Dream by bohemianvoodoo on YouTube" src="https://www.youtube-nocookie.com/embed/0C9_-h0UZgg?enablejsapi=1&origin=https://dhisjwhd-svg.github.io&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   <div class="radio-playlist" aria-label="Favorite songs">
+    <button class="radio-song active" data-song="0" type="button">01 · Cleopatra's Dream</button>
+    <button class="radio-song" data-song="1" type="button">02 · From The Start</button>
+    <button class="radio-song" data-song="2" type="button">03 · La Noche Es Corta</button>
+   </div>
+   <iframe class="radio-embed" id="radio-embed" title="Music player" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
  </section>
 </main>
 <script>
 (function(){
  "use strict";
- const enterButton=document.getElementById("enter-button");
- const playButton=document.getElementById("radio-play");
- const radio=document.getElementById("radio-wrap");
+ const welcome=document.getElementById("welcome");
+ const yes=document.getElementById("welcome-yes");
+ const no=document.getElementById("welcome-no");
+ const enter=document.getElementById("enter-button");
+ const embed=document.getElementById("radio-embed");
+ const title=document.getElementById("radio-title");
+ const artist=document.getElementById("radio-artist");
+ const station=document.getElementById("radio-station");
  const state=document.getElementById("radio-state");
- let ytPlayer=null,playerReady=false,playing=false,playRequested=false;
- function setPlaying(value){
-  playing=value;
-  radio.classList.toggle("is-playing",value);
-  playButton.textContent=value?"Ⅱ":"▶";
-  playButton.setAttribute("aria-label",value?"Pause Cleopatra's Dream":"Play Cleopatra's Dream");
-  state.textContent=value?"ON AIR":(playRequested?"LOADING":"STANDBY");
+ const buttons=[...document.querySelectorAll(".radio-song")];
+ const songs=[
+  {title:"Cleopatra's Dream",artist:"BOHEMIANVOODOO · AROMATIC",station:"NIGHT JAZZ · TOKYO",url:"https://bohemianvoodoo.bandcamp.com/track/cleopatra-s-dream"},
+  {title:"From The Start",artist:"LAUFEY · BEWITCHED",station:"BOSSA NOVA · REYKJAVÍK",url:"https://open.spotify.com/embed/track/43iIQbw5hx986dUEZbr3eN?utm_source=generator&theme=0"},
+  {title:"La Noche Es Corta",artist:"LOS TEJEDAS",station:"MÚSICA MEXICANA",url:"https://embed.music.apple.com/us/album/la-noche-es-corta-single/6797676923"}
+ ];
+ function selectSong(index,autoplay){
+  const song=songs[index];
+  title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;
+  buttons.forEach((b,i)=>b.classList.toggle("active",i===index));
+  embed.src=song.url;
+  state.textContent=autoplay?"PLAYER LOADING":"READY · PRESS PLAY";
  }
- window.onYouTubeIframeAPIReady=function(){
-  ytPlayer=new YT.Player("radio-player",{
-   videoId:"0C9_-h0UZgg",
-   playerVars:{playsinline:1,origin:window.location.origin,controls:0,rel:0},
-   events:{
-    onReady:function(){
-     playerReady=true;
-     if(playRequested){ytPlayer.playVideo();}
-    },
-    onStateChange:function(event){
-     if(event.data===YT.PlayerState.PLAYING){setPlaying(true);}
-     else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){setPlaying(false);}
-    },
-    onError:function(){state.textContent="OPEN YOUTUBE";setPlaying(false);}
-   }
-  });
- };
- const api=document.createElement("script");
- api.src="https://www.youtube.com/iframe_api";
- document.head.appendChild(api);
- function startMusic(){
-  playRequested=true;
-  state.textContent="LOADING";
-  if(playerReady){ytPlayer.playVideo();}
- }
- enterButton.addEventListener("click",function(){
+ function enterPage(){
   document.body.classList.add("entered");
   document.title="LIKHA";
   window.scrollTo({top:0,behavior:"auto"});
-  startMusic();
+  welcome.classList.add("show");
+ }
+ enter.addEventListener("click",enterPage);
+ yes.addEventListener("click",function(){
+  welcome.classList.remove("show");
+  selectSong(0,true);
+  document.getElementById("radio-wrap").scrollIntoView({behavior:"smooth",block:"center"});
  });
- playButton.addEventListener("click",function(){
-  if(!playerReady){
-   playRequested=true;
-   state.textContent="LOADING";
-   return;
-  }
-  if(playing){ytPlayer.pauseVideo();}
-  else{playRequested=true;ytPlayer.playVideo();}
- });
+ no.addEventListener("click",function(){welcome.classList.remove("show");});
+ buttons.forEach((button)=>button.addEventListener("click",function(){
+  selectSong(Number(button.dataset.song),true);
+ }));
 })();
 </script>
 </body>
