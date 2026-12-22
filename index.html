@@ -64,6 +64,14 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .radio-track span{display:block;margin-top:3px;font:9px monospace;letter-spacing:.1em;opacity:.8}
 .radio-knob{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:2px solid #5a432b;background:radial-gradient(circle at 35% 30%,#f2dfb8,#8d7049 65%,#493622);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.7)}
 .radio-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#4c3927;font:8px monospace;letter-spacing:.13em}
+.radio-progress{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:7px;margin:11px 2px 0;color:#493725;font:9px monospace;font-variant-numeric:tabular-nums}
+.radio-progress input,.radio-volume input{width:100%;accent-color:#6f4d31;cursor:pointer}
+.radio-progress input{height:4px}
+.radio-extras{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 2px 0;color:#493725;font:9px monospace;letter-spacing:.08em}
+.radio-volume{display:flex;align-items:center;gap:7px;width:118px}
+.radio-volume input{min-width:0}
+.radio-wrap.is-playing .radio-progress input{accent-color:#8b281c}
+
 .radio-led{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5d3b22;margin-right:5px;box-shadow:0 0 3px #402819}
 .radio-wrap.is-playing .radio-led{background:#8b281c;box-shadow:0 0 8px #e45b36;animation:ledPulse 1.4s ease-in-out infinite}
 .radio-wrap.is-playing .radio-speaker{animation:speakerPulse .8s ease-in-out infinite alternate}
@@ -157,6 +165,8 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
      </div>
      <div class="radio-track"><strong id="radio-title">Cleopatra's Dream</strong><span id="radio-artist">BOHEMIANVOODOO · AROMATIC</span></div>
     </div>
+    <div class="radio-progress"><span id="radio-current">0:00</span><input id="radio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track"><span id="radio-duration">0:00</span></div>
+    <div class="radio-extras"><span id="radio-quality">YOUTUBE AUDIO · READY</span><label class="radio-volume">VOL <input id="radio-volume" type="range" min="0" max="100" value="70" aria-label="Volume"></label></div>
     <div class="radio-bottom"><span><i class="radio-led"></i><span id="radio-state">CHOOSE A SONG BELOW</span></span><span>STEREO · LIKHA</span></div>
    </div>
    <div id="radio-player" class="radio-player" aria-hidden="true"></div>
@@ -169,25 +179,31 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
  const welcome=document.getElementById("welcome"),yes=document.getElementById("welcome-yes"),no=document.getElementById("welcome-no"),enter=document.getElementById("enter-button");
  const title=document.getElementById("radio-title"),artist=document.getElementById("radio-artist"),station=document.getElementById("radio-station"),state=document.getElementById("radio-state"),radio=document.getElementById("radio-wrap");
  const toggle=document.getElementById("radio-toggle"),prev=document.getElementById("radio-prev"),next=document.getElementById("radio-next");
+ const seek=document.getElementById("radio-seek"),volume=document.getElementById("radio-volume"),currentTime=document.getElementById("radio-current"),durationTime=document.getElementById("radio-duration"),quality=document.getElementById("radio-quality");
  const songs=[
   {title:"Cleopatra's Dream",artist:"BOHEMIANVOODOO · OFFICIAL AUDIO",station:"NIGHT JAZZ · TOKYO",video:"0C9_-h0UZgg"},
   {title:"From The Start",artist:"LAUFEY · OFFICIAL AUDIO",station:"BOSSA NOVA · REYKJAVÍK",video:"VArOUfVOjqI"},
   {title:"La Noche Es Corta",artist:"LOS TEJEDAS · OFFICIAL RELEASE",station:"MÚSICA MEXICANA",video:"D2TwiTjECjE"}
  ];
- let current=0,player=null,ready=false,playing=false;
- function paint(){const song=songs[current];title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;radio.classList.toggle("is-playing",playing);toggle.textContent=playing?"Ⅱ":"▶";toggle.setAttribute("aria-label",playing?"Pause":"Play");toggle.title=playing?"Pause":"Play";state.textContent=playing?"ON AIR · "+String(current+1).padStart(2,"0")+"/03":(ready?"PAUSED · READY":"TUNING IN");}
- function loadSong(index,autoplay){current=(index+songs.length)%songs.length;const song=songs[current];title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;if(player&&ready){player.loadVideoById({videoId:song.video});if(autoplay){player.playVideo();playing=true;}else{player.pauseVideo();playing=false;}}else{playing=false;}paint();}
- function onPlayerReady(){ready=true;state.textContent="READY · PRESS PLAY";paint();}
- function onPlayerState(event){if(!window.YT)return;if(event.data===window.YT.PlayerState.PLAYING){playing=true;paint();}if(event.data===window.YT.PlayerState.PAUSED){playing=false;paint();}if(event.data===window.YT.PlayerState.ENDED){loadSong(current+1,true);}}
- window.onYouTubeIframeAPIReady=function(){player=new YT.Player("radio-player",{width:"200",height:"200",videoId:songs[current].video,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},events:{onReady:onPlayerReady,onStateChange:onPlayerState,onError:function(){ready=false;playing=false;state.textContent="TRACK UNAVAILABLE · TRY NEXT";paint();}}});};
+ let current=0,player=null,ready=false,playing=false,pendingPlay=false,userSeeking=false,progressTimer=null;
+ const formatTime=value=>{if(!Number.isFinite(value)||value<0)return "0:00";const n=Math.floor(value);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");};
+ function paint(){const song=songs[current];title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;radio.classList.toggle("is-playing",playing);toggle.textContent=playing?"Ⅱ":"▶";toggle.setAttribute("aria-label",playing?"Pause":"Play");toggle.title=playing?"Pause":"Play";state.textContent=playing?"ON AIR · "+String(current+1).padStart(2,"0")+"/03":(ready?"PAUSED · READY":"CONNECTING");quality.textContent=playing?"LIVE AUDIO · STEREO":"YOUTUBE AUDIO · "+(ready?"READY":"CONNECTING");}
+ function updateProgress(){if(!player||!ready)return;let duration=0,now=0;try{duration=player.getDuration()||0;now=player.getCurrentTime()||0;}catch(e){return;}if(!userSeeking){seek.value=duration?String(Math.round(now/duration*1000)):0;}currentTime.textContent=formatTime(now);durationTime.textContent=formatTime(duration);}
+ function loadSong(index,autoplay){current=(index+songs.length)%songs.length;playing=false;pendingPlay=!!autoplay;paint();currentTime.textContent="0:00";durationTime.textContent="0:00";seek.value="0";if(player&&ready){player.loadVideoById({videoId:songs[current].video});if(autoplay){state.textContent="BUFFERING · "+songs[current].title;}else{player.pauseVideo();}}}
+ function onPlayerReady(){ready=true;try{player.setVolume(Number(volume.value));}catch(e){}if(pendingPlay){player.playVideo();state.textContent="BUFFERING · TUNING IN";}else{player.cueVideoById(songs[current].video);}paint();updateProgress();if(progressTimer)clearInterval(progressTimer);progressTimer=setInterval(updateProgress,500);}
+ function onPlayerState(event){if(!window.YT)return;const states=window.YT.PlayerState;if(event.data===states.PLAYING){playing=true;pendingPlay=false;paint();}else if(event.data===states.PAUSED){playing=false;paint();}else if(event.data===states.BUFFERING){state.textContent="BUFFERING · PLEASE WAIT";}else if(event.data===states.CUED){playing=false;paint();updateProgress();}else if(event.data===states.ENDED){loadSong(current+1,true);}}
+ window.onYouTubeIframeAPIReady=function(){player=new YT.Player("radio-player",{width:"200",height:"200",videoId:songs[current].video,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},events:{onReady:onPlayerReady,onStateChange:onPlayerState,onError:function(){ready=false;playing=false;pendingPlay=false;state.textContent="TRACK UNAVAILABLE · TRY NEXT";quality.textContent="STREAM UNAVAILABLE";paint();}}});};
  const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.appendChild(api);
  function enterPage(){document.body.classList.add("entered");document.title="LIKHA";window.scrollTo({top:0,behavior:"auto"});welcome.classList.add("show");}
  enter.addEventListener("click",enterPage);
- yes.addEventListener("click",function(){welcome.classList.remove("show");loadSong(0,false);if(player&&ready){player.playVideo();}else{state.textContent="PLAYER LOADING · TAP PLAY";}radio.scrollIntoView({behavior:"smooth",block:"center"});});
+ yes.addEventListener("click",function(){welcome.classList.remove("show");loadSong(0,true);radio.scrollIntoView({behavior:"smooth",block:"center"});});
  no.addEventListener("click",function(){welcome.classList.remove("show");});
- toggle.addEventListener("click",function(){if(!player||!ready){state.textContent="PLAYER LOADING · TAP PLAY AGAIN";return;}if(playing){player.pauseVideo();}else{player.playVideo();}});
+ toggle.addEventListener("click",function(){if(!player||!ready){pendingPlay=true;state.textContent="CONNECTING · TAP PLAY AGAIN";return;}if(playing){player.pauseVideo();}else{pendingPlay=true;player.playVideo();state.textContent="BUFFERING · TUNING IN";}});
  prev.addEventListener("click",function(){loadSong(current-1,true);});
  next.addEventListener("click",function(){loadSong(current+1,true);});
+ seek.addEventListener("input",function(){userSeeking=true;const duration=player&&ready?player.getDuration()||0:0;currentTime.textContent=formatTime(duration*(Number(seek.value)/1000));});
+ seek.addEventListener("change",function(){const duration=player&&ready?player.getDuration()||0:0;if(duration&&player){player.seekTo(duration*(Number(seek.value)/1000),true);}userSeeking=false;updateProgress();});
+ volume.addEventListener("input",function(){if(player&&ready)player.setVolume(Number(volume.value));});
 })();
 </script>
 </body>
