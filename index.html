@@ -164,6 +164,87 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .interest-note:before{content:"✧";font-size:12px;color:#a57b61}
 @media(max-width:520px){.interests-panel .panel-head{font-size:10px}.interests-panel .panel-head span{font-size:7px}.interest-tags{gap:7px}.interests-panel .tag{min-height:29px;font-size:8px;padding-left:22px}}
 @media(prefers-reduced-motion:reduce){.interests-panel .tag{transition:none}.interests-panel .tag:hover{transform:none}}
+
+/* Currently into — warm LIKHA palette and editorial type */
+.interests-panel{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #c9ad8b!important;border-radius:4px;
+  background:#fff9ed!important;
+  box-shadow:4px 5px 0 rgba(92,57,35,.11),0 12px 26px rgba(62,43,28,.05)!important;
+}
+.interests-panel:before{
+  content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#a64e32 0%,#d28a64 52%,#c9ad8b 100%);
+}
+.interests-panel .panel-head{
+  position:relative;display:flex;align-items:center;gap:8px;
+  padding:13px 14px 12px 17px!important;
+  color:#6f3828!important;
+  background:linear-gradient(105deg,#f0dfc9 0%,#f8eddd 62%,#efe0ce 100%)!important;
+  border-bottom:1px solid #d8c1a5!important;
+  font:700 13px/1.2 var(--serif)!important;
+  letter-spacing:.035em!important;text-transform:none!important;
+}
+.interests-panel .panel-head:after{
+  content:"✳";margin-left:auto;color:#a64e32;font:14px var(--serif);
+}
+.interests-panel .panel-head span{
+  margin-left:0!important;white-space:nowrap;
+  color:#92745d!important;font:9px var(--mono)!important;
+  letter-spacing:.035em!important;text-transform:none!important;
+}
+.interests-panel .panel-body{
+  position:relative;padding:15px 14px 13px 16px!important;
+  background:
+    radial-gradient(circle at 96% 5%,rgba(210,138,100,.13),transparent 34%),
+    repeating-linear-gradient(0deg,rgba(166,78,50,.018) 0,rgba(166,78,50,.018) 1px,transparent 1px,transparent 5px),
+    #fffaf1!important;
+}
+.interest-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px!important}
+.interests-panel .tag{
+  position:relative;display:inline-flex;align-items:center;
+  min-height:32px;margin:0;padding:7px 12px 7px 25px!important;
+  border:1px solid #d8bda4!important;border-radius:3px!important;
+  color:#713f30!important;background:linear-gradient(145deg,#fff8ed,#f2e2d1)!important;
+  font:700 10px/1.2 var(--sans)!important;letter-spacing:.045em!important;
+  box-shadow:0 2px 0 rgba(112,67,43,.11)!important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+.interests-panel .tag:before{
+  content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;
+  border:1px solid #a64e32;border-radius:50%;background:#d28a64;
+  box-shadow:0 0 0 2px rgba(210,138,100,.14);transform:translateY(-50%);
+}
+.interests-panel .tag:nth-child(2n){
+  color:#594538!important;background:linear-gradient(145deg,#f8efdf,#eee0c9)!important;
+  border-color:#d8c5a6!important;
+}
+.interests-panel .tag:nth-child(2n):before{border-color:#98734f;background:#c4a27b}
+.interests-panel .tag:nth-child(3n){
+  color:#783f2d!important;background:linear-gradient(145deg,#faeee5,#f0d9ca)!important;
+  border-color:#dfc0ad!important;
+}
+.interests-panel .tag:hover{
+  transform:translateY(-3px) rotate(-1deg);
+  box-shadow:0 5px 0 rgba(112,67,43,.13)!important;
+}
+.interest-note{
+  display:flex;align-items:center;gap:8px;margin:14px 1px 0!important;
+  padding-top:10px;border-top:1px dashed #d8c1a5!important;
+  color:#94745d!important;font:italic 12px/1.4 var(--serif)!important;
+  letter-spacing:0!important;text-transform:none!important;
+}
+.interest-note:before{content:"✧";color:#a64e32;font:14px var(--serif)}
+@media(max-width:520px){
+  .interests-panel .panel-head{padding:11px 10px 10px 14px!important;font-size:12px!important}
+  .interests-panel .panel-head span{font-size:8px!important}
+  .interests-panel .panel-body{padding:13px 10px 11px 13px!important}
+  .interest-tags{gap:7px!important}
+  .interests-panel .tag{min-height:30px;padding:7px 9px 7px 22px!important;font-size:9px!important}
+  .interests-panel .tag:before{left:8px}
+}
+@media(prefers-reduced-motion:reduce){.interests-panel .tag{transition:none!important}.interests-panel .tag:hover{transform:none}}
+
 </style>
 </head>
 <body>
