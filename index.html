@@ -25,8 +25,9 @@ h1{color:#b85a36;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .profile-panel:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.8);pointer-events:none}
 .profile-banner{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.06) saturate(.9)}
 .profile-avatar{position:absolute;z-index:2;left:24px;bottom:-52px;width:116px;aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #171717;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 0 0 2px #e8e8e8;object-fit:cover;overflow:hidden}
-.name-link{display:inline-block;margin:66px 0 0 28px;color:#b85a36;text-decoration:none;font-family:Georgia,serif;font-size:11px;letter-spacing:.22em;text-transform:lowercase;opacity:.9;transition:opacity .2s,letter-spacing .2s}
-.name-link:hover{opacity:1;letter-spacing:.3em}
+.name-link{display:inline-flex;align-items:center;justify-content:center;min-width:92px;margin:66px 0 0 28px;padding:9px 15px;border:1px solid #b85a36;border-radius:2px;background:#fffaf3;color:#b85a36;text-decoration:none;font-family:Georgia,serif;font-size:11px;letter-spacing:.2em;text-transform:lowercase;box-shadow:3px 3px 0 rgba(184,90,54,.22);transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.name-link:hover{background:#b85a36;color:#fffaf3;transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(184,90,54,.22)}
+.name-link:focus-visible{outline:2px solid #171717;outline-offset:4px}
 .profile-rectangle{position:relative;width:min(12in,calc(100vw - 36px));height:4in;margin-top:82px;border:3px solid #171717;background:#fff;box-shadow:7px 8px 0 #171717;transform:rotate(.25deg)}
 .manga-shot{position:absolute;top:-24px;width:31%;height:2.35in;padding:6px;border:3px solid #171717;background:#fff;box-shadow:6px 7px 0 rgba(0,0,0,.85);overflow:hidden}
 .manga-shot img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.92)}
@@ -41,7 +42,7 @@ body.entered #blank-view{display:block}
  .profile-panel{width:100%;aspect-ratio:2.35/1;padding:6px;border-width:3px;box-shadow:7px 8px 0 #171717}
  .profile-panel:before{inset:6px;background-size:4px 4px}
  .profile-avatar{left:16px;bottom:-42px;width:92px;border-width:4px}
- .name-link{margin:55px 0 0 22px;font-size:10px}\n .profile-rectangle{height:3.4in;margin-top:24px;width:calc(100vw - 34px)}
+ .name-link{margin:55px 0 0 22px;font-size:10px;padding:8px 13px}\n .profile-rectangle{height:3.4in;margin-top:24px;width:calc(100vw - 34px)}
  .manga-shot{top:-16px;height:1.65in;width:34%;padding:4px;border-width:2px;box-shadow:4px 5px 0 #171717}
  .manga-shot-one{left:3%;top:-12px;transform:rotate(-3deg)}
  .manga-shot-two{right:3%;top:auto;bottom:-12px;transform:rotate(3deg)}
