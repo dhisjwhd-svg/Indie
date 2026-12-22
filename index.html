@@ -55,69 +55,6 @@ body.entered #blank-view{display:block}
  h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 }
 @media(prefers-reduced-motion:reduce){#landing{animation:none}.enter{transition:none}}
-
-/* LIKHA handmade-web additions */
-#blank-view{padding-top:clamp(18px,3vw,34px)}
-.site-shell{width:min(100%,1100px);margin:0 auto 30px}
-.site-topline{min-height:44px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #d8d4cc;padding:0 0 12px}
-.wordmark{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:-.09em;color:#171717;text-decoration:none}
-.wordmark span{font:10px Arial,sans-serif;vertical-align:top;margin-left:3px;color:#b85a36}
-.site-status{font-size:9px;letter-spacing:.13em;color:#777;display:flex;align-items:center;gap:7px}
-.site-status i{width:7px;height:7px;border-radius:50%;background:#7b936c;box-shadow:0 0 0 3px #7b936c22}
-.site-nav{margin-left:auto;display:flex;gap:19px}
-.site-nav a,.outbound-links a,.site-footer a{font-size:10px;letter-spacing:.12em;font-weight:700;color:#333;text-decoration:none}
-.site-nav a:hover,.outbound-links a:hover,.site-footer a:hover{color:#b85a36;text-decoration:underline;text-underline-offset:4px}
-.site-content{width:min(100%,1100px);margin:56px auto 0}
-.intro-note{max-width:720px;padding:0 0 42px 4px}
-.eyebrow{display:flex;gap:15px;align-items:center;color:#a45b40;font-size:9px;letter-spacing:.16em;font-weight:700}
-.eyebrow span+span{color:#858078}
-.intro-note h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(39px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:20px 0 17px;color:#171717}
-.copper{color:#b85a36}
-.intro-note>p{max-width:490px;color:#666;font:15px/1.8 Georgia,'Times New Roman',serif;margin:0}
-.intro-signoff{margin-top:22px;font-size:9px;letter-spacing:.13em;color:#8a857d}
-.intro-signoff span{color:#b85a36;font-size:15px;margin-left:6px}
-.section-heading{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #171717;border-bottom:1px solid #d8d4cc;padding:12px 2px;font-size:9px;letter-spacing:.15em;font-weight:700;color:#333}
-.section-heading span+span{color:#8a857d;font-weight:400}
-.index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:15px}
-.index-card{min-height:235px;border:1px solid #171717;padding:20px 19px 17px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;box-shadow:4px 5px 0 #171717}
-.card-number{font-size:9px;letter-spacing:.14em;color:#a45b40;font-weight:700}
-.index-card h3{font:normal 25px/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:25px 0 10px}
-.index-card p{font-size:12px;line-height:1.7;color:#68645e;margin:0 0 17px}
-.index-card>a{margin-top:auto;font-size:9px;letter-spacing:.1em;font-weight:700;color:#292929;text-decoration:none}
-.index-card>a:hover{color:#b85a36}
-.index-card-dark{background:#211f1d;color:#f5f1e8;box-shadow:4px 5px 0 #b85a36}
-.index-card-dark .card-number{color:#d88a68}
-.index-card-dark p{color:#c4bdb4}
-.index-card-dark>a{color:#f5f1e8}
-.note-button{margin-top:auto;border:1px solid #171717;background:#f5f1e8;color:#171717;padding:9px 12px;font-size:9px;font-weight:700;letter-spacing:.12em;cursor:pointer}
-.note-button:hover{background:#b85a36;color:#fff}
-.index-card .random-note{font:italic 12px/1.4 Georgia,serif;color:#a45b40;margin:10px 0 0;min-height:17px}
-.outbound-strip{margin-top:48px;border:1px solid #d8d4cc;padding:19px 20px;display:flex;justify-content:space-between;align-items:center;gap:22px;background:linear-gradient(110deg,#faf8f3,#fff)}
-.outbound-strip strong{display:block;font:normal 20px Georgia,serif;margin-top:8px}
-.outbound-links{display:flex;flex-wrap:wrap;gap:15px}
-.outbound-links a{font-size:9px;white-space:nowrap}
-.site-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding:15px 2px 5px;border-top:1px solid #171717;color:#8a857d;font-size:8px;letter-spacing:.12em}
-.site-footer a{font-size:8px;color:#8a857d}
-@media(max-width:700px){
- .site-shell{margin-bottom:25px}
- .site-topline{gap:10px;flex-wrap:wrap}
- .wordmark{font-size:21px}
- .site-status{font-size:8px;letter-spacing:.08em}
- .site-nav{width:100%;margin:5px 0 0;justify-content:space-between;gap:8px}
- .site-nav a{font-size:9px}
- .site-content{margin-top:48px}
- .intro-note{padding-bottom:32px}
- .intro-note h2{font-size:clamp(43px,12vw,62px)}
- .intro-note>p{font-size:14px}
- .index-grid{grid-template-columns:1fr;gap:12px}
- .index-card{min-height:195px;padding:18px}
- .index-card h3{margin-top:19px}
- .outbound-strip{margin-top:37px;align-items:flex-start;flex-direction:column;padding:17px}
- .outbound-links{gap:13px}
- .site-footer{font-size:7px}
-}
-@media(prefers-reduced-motion:reduce){.note-button{transition:none}}
-
 </style>
 </head>
 <body>
@@ -131,18 +68,7 @@ body.entered #blank-view{display:block}
  </section>
 </main>
 <main id="blank-view" aria-label="Profile page">
- 
- <div class="site-shell">
-  <header class="site-topline">
-   <a class="wordmark" href="#top" aria-label="LIKHA home">LIKHA<span>®</span></a>
-   <span class="site-status"><i></i> AN INDEPENDENT LITTLE WEBSPACE</span>
-   <nav class="site-nav" aria-label="Main navigation">
-    <a href="#about">ABOUT</a><a href="#scrapbook">SCRAPBOOK</a><a href="#field-notes">NOTES</a>
-   </nav>
-  </header>
- </div>
-
- <section class="profile-wrap" id="top" aria-label="Profile banner">
+ <section class="profile-wrap" aria-label="Profile banner">
   <div class="profile-panel">
    <img class="profile-banner" src="assets/photos/C1174BA4-2CBA-4841-9258-2A46CEDF41D3.gif" alt="Animated vinyl record banner">
    <img class="profile-avatar" src="https://raw.githubusercontent.com/dhisjwhd-svg/Niche/main/assets/anime-girl-winking-portrait.jpg" alt="Moon D. Flower profile artwork">
@@ -152,45 +78,6 @@ body.entered #blank-view{display:block}
    <div class="manga-shot manga-shot-two"><img src="assets/photos/FB0ACEEE-2212-4432-8ED5-C04D0C9C0E88.gif" alt="Animated manga panel two"></div>
   </div>
  </section>
- <section class="site-content" aria-label="LIKHA site contents">
-  <div class="intro-note" id="about">
-   <div class="eyebrow"><span>NO. 001</span><span>AN OPEN TAB IN THE UNIVERSE</span></div>
-   <h2>A little corner<br>of the internet<span class="copper">.</span></h2>
-   <p>Part scrapbook, part daydream, part work in progress. A small handmade space for collecting things, following curiosities, and making the web feel personal again.</p>
-   <div class="intro-signoff">— YOU FOUND YOUR WAY HERE <span>✳</span></div>
-  </div>
-  <div class="section-heading" id="scrapbook"><span>THE INDEX</span><span>THINGS TO WANDER THROUGH</span></div>
-  <div class="index-grid">
-   <article class="index-card">
-    <span class="card-number">01 / THE SPACE</span>
-    <h3>Made to be explored.</h3>
-    <p>This site is an evolving collection rather than a finished product. Pages, fragments and little experiments can find their place here over time.</p>
-    <a href="#about">BACK TO THE INTRO ↑</a>
-   </article>
-   <article class="index-card index-card-dark">
-    <span class="card-number">02 / THE SCRAPBOOK</span>
-    <h3>Keep the good bits.</h3>
-    <p>Images, moving pictures, visual references and small details belong here. The scrapbook will grow as new pieces are added.</p>
-    <a href="#top">RETURN TO THE ARTWORK ↑</a>
-   </article>
-   <article class="index-card">
-    <span class="card-number">03 / FIELD NOTES</span>
-    <h3>Something to find.</h3>
-    <p>Tap the little button for a tiny note from the margins. No feed, no algorithm—just a small random thought.</p>
-    <button class="note-button" id="note-button" type="button">PICK A NOTE ✳</button>
-    <p class="random-note" id="random-note" aria-live="polite">[ waiting for a little discovery ]</p>
-   </article>
-  </div>
-  <div class="outbound-strip" id="field-notes">
-   <div><span class="eyebrow">FURTHER DOWN THE RABBIT HOLE</span><strong>The independent web is still out there.</strong></div>
-   <div class="outbound-links">
-    <a href="https://neocities.org/browse/?tag=oldinternet" target="_blank" rel="noopener noreferrer">NEOCITIES ↗</a>
-    <a href="https://32bit.cafe/" target="_blank" rel="noopener noreferrer">32-BIT CAFE ↗</a>
-    <a href="https://indieweb.org/" target="_blank" rel="noopener noreferrer">INDIEWEB ↗</a>
-   </div>
-  </div>
-  <footer class="site-footer"><span>LIKHA — MADE ON THE INTERNET, FOR THE INTERNET.</span><a href="#top">BACK TO TOP ↑</a><span>STAY CURIOUS ✳</span></footer>
- </section>
 </main>
 <script>
 (function(){
@@ -199,16 +86,6 @@ body.entered #blank-view{display:block}
   document.body.classList.add("entered");
   document.title="LIKHA";
   window.scrollTo({top:0,behavior:"auto"});
- });
-
- document.getElementById("note-button").addEventListener("click",function(){
-  var notes=["The best corners of the web are the ones you stumble into.","Keep a little room for things that serve no purpose except joy.","Somewhere, someone is still making a website just because.","Collect moments. Arrange them however you like.","The internet used to feel like a place you could wander."];
-  var note=document.getElementById("random-note");
-  var previous=note.dataset.choice;
-  var choice;
-  do{choice=Math.floor(Math.random()*notes.length)}while(notes.length>1&&String(choice)===previous);
-  note.dataset.choice=String(choice);
-  note.textContent="“"+notes[choice]+"”";
  });
 })();
 </script>
