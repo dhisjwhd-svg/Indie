@@ -180,7 +180,7 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
   const song=songs[index];
   title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;
   buttons.forEach((b,i)=>b.classList.toggle("active",i===index));
-  embed.src=song.url;
+  embed.src="https://www.youtube.com/embed/"+song.video+"?autoplay="+(autoplay?"1":"0")+"&playsinline=1&rel=0&controls=1";
   state.textContent=autoplay?"PLAYER LOADING":"READY · PRESS PLAY";
  }
  function enterPage(){
