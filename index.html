@@ -51,7 +51,14 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .radio-station{margin-top:6px;color:#e9d6ad;font:10px Georgia,serif;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .radio-speaker{height:79px;border:1px solid #4d3b29;border-radius:3px;background:repeating-linear-gradient(0deg,#30271e 0 2px,#a58a63 2px 3px,#473827 3px 5px);box-shadow:inset 0 0 9px #17130f;position:relative}
 .radio-speaker:after{content:"";position:absolute;inset:7px;border:1px solid rgba(218,190,143,.28);border-radius:2px}
-.radio-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.radio-controls{display:flex;align-items:center;gap:8px;margin-top:13px;padding:9px 8px;border:1px solid rgba(67,46,27,.5);border-radius:4px;background:linear-gradient(180deg,rgba(255,239,207,.5),rgba(93,67,39,.12));box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 2px 3px rgba(45,30,15,.12)}
+.radio-transport{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.radio-button{display:grid;place-items:center;width:34px;height:31px;padding:0;border:1px solid #493724;border-radius:4px;background:linear-gradient(180deg,#f2e2c3 0%,#c0a47a 100%);color:#3b2a1b;font:700 14px Georgia,serif;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 2px 0 #60462c,0 3px 4px rgba(0,0,0,.18);text-shadow:0 1px rgba(255,255,255,.65);transition:transform .12s,filter .12s}
+.radio-button:hover{filter:brightness(1.08)}
+.radio-button:active{transform:translateY(2px);box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 #60462c}
+.radio-button.main{width:39px;height:35px;background:linear-gradient(180deg,#f8e9c9,#d1ad75);font-size:16px}
+.radio-button:focus-visible{outline:2px solid #513b28;outline-offset:3px}
+.radio-controls .radio-track{padding-left:4px}
 .radio-play{width:38px;height:34px;flex:0 0 auto;border:1px solid #35291d;border-radius:4px;background:linear-gradient(#f0dfbd,#bda27a);color:#332719;font-size:14px;cursor:pointer;box-shadow:0 2px 0 #493725}
 .radio-play:active{transform:translateY(1px);box-shadow:0 1px 0 #493725}
 .radio-track{min-width:0;flex:1;color:#34291e}
@@ -60,7 +67,13 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .radio-knob{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:2px solid #5a432b;background:radial-gradient(circle at 35% 30%,#f2dfb8,#8d7049 65%,#493622);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.7)}
 .radio-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#4c3927;font:8px monospace;letter-spacing:.13em}
 .radio-led{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5d3b22;margin-right:5px;box-shadow:0 0 3px #402819}
-.radio-wrap.is-playing .radio-led{background:#8b281c;box-shadow:0 0 8px #e45b36}
+.radio-wrap.is-playing .radio-led{background:#8b281c;box-shadow:0 0 8px #e45b36;animation:ledPulse 1.4s ease-in-out infinite}
+.radio-wrap.is-playing .radio-speaker{animation:speakerPulse .8s ease-in-out infinite alternate}
+.radio-wrap.is-playing .radio-window:after{animation:dialDrift 3s ease-in-out infinite alternate}
+.radio-player{position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden;opacity:.001;pointer-events:none}
+@keyframes ledPulse{50%{opacity:.45}}
+@keyframes speakerPulse{from{filter:brightness(.95)}to{filter:brightness(1.18)}}
+@keyframes dialDrift{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
 .radio-wrap.is-playing .radio-play{background:linear-gradient(#f6e5c5,#d3b17c)}
 .radio-player{position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none;left:-10px;top:-10px}
 @media(max-width:700px){
@@ -144,61 +157,44 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
      <div class="radio-speaker" aria-hidden="true"></div>
     </div>
     <div class="radio-controls">
-     <span class="radio-knob" aria-hidden="true"></span>
+     <div class="radio-transport" aria-label="Radio playback controls">
+      <button class="radio-button" id="radio-prev" type="button" aria-label="Previous song" title="Previous song">◀|</button>
+      <button class="radio-button main" id="radio-toggle" type="button" aria-label="Play" title="Play">▶</button>
+      <button class="radio-button" id="radio-next" type="button" aria-label="Next song" title="Next song">|▶</button>
+     </div>
      <div class="radio-track"><strong id="radio-title">Cleopatra's Dream</strong><span id="radio-artist">BOHEMIANVOODOO · AROMATIC</span></div>
     </div>
     <div class="radio-bottom"><span><i class="radio-led"></i><span id="radio-state">CHOOSE A SONG BELOW</span></span><span>STEREO · LIKHA</span></div>
    </div>
-   <div class="radio-playlist" aria-label="Favorite songs">
-    <button class="radio-song active" data-song="0" type="button">01 · Cleopatra's Dream</button>
-    <button class="radio-song" data-song="1" type="button">02 · From The Start</button>
-    <button class="radio-song" data-song="2" type="button">03 · La Noche Es Corta</button>
-   </div>
-   <iframe class="radio-embed" id="radio-embed" title="Music player" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   <div id="radio-player" class="radio-player" aria-hidden="true"></div>
   </section>
  </section>
 </main>
 <script>
 (function(){
  "use strict";
- const welcome=document.getElementById("welcome");
- const yes=document.getElementById("welcome-yes");
- const no=document.getElementById("welcome-no");
- const enter=document.getElementById("enter-button");
- const embed=document.getElementById("radio-embed");
- const title=document.getElementById("radio-title");
- const artist=document.getElementById("radio-artist");
- const station=document.getElementById("radio-station");
- const state=document.getElementById("radio-state");
- const buttons=[...document.querySelectorAll(".radio-song")];
+ const welcome=document.getElementById("welcome"),yes=document.getElementById("welcome-yes"),no=document.getElementById("welcome-no"),enter=document.getElementById("enter-button");
+ const title=document.getElementById("radio-title"),artist=document.getElementById("radio-artist"),station=document.getElementById("radio-station"),state=document.getElementById("radio-state"),radio=document.getElementById("radio-wrap");
+ const toggle=document.getElementById("radio-toggle"),prev=document.getElementById("radio-prev"),next=document.getElementById("radio-next");
  const songs=[
   {title:"Cleopatra's Dream",artist:"BOHEMIANVOODOO · OFFICIAL AUDIO",station:"NIGHT JAZZ · TOKYO",video:"0C9_-h0UZgg"},
   {title:"From The Start",artist:"LAUFEY · OFFICIAL AUDIO",station:"BOSSA NOVA · REYKJAVÍK",video:"VArOUfVOjqI"},
   {title:"La Noche Es Corta",artist:"LOS TEJEDAS · OFFICIAL RELEASE",station:"MÚSICA MEXICANA",video:"D2TwiTjECjE"}
  ];
- function selectSong(index,autoplay){
-  const song=songs[index];
-  title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;
-  buttons.forEach((b,i)=>b.classList.toggle("active",i===index));
-  embed.src="https://www.youtube.com/embed/"+song.video+"?autoplay="+(autoplay?"1":"0")+"&playsinline=1&rel=0&controls=1";
-  state.textContent=autoplay?"PLAYER LOADING":"READY · PRESS PLAY";
- }
- function enterPage(){
-  document.body.classList.add("entered");
-  document.title="LIKHA";
-  window.scrollTo({top:0,behavior:"auto"});
-  welcome.classList.add("show");
- }
+ let current=0,player=null,ready=false,pendingPlay=false,playing=false;
+ function paint(){const song=songs[current];title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;radio.classList.toggle("is-playing",playing);toggle.textContent=playing?"Ⅱ":"▶";toggle.setAttribute("aria-label",playing?"Pause":"Play");toggle.title=playing?"Pause":"Play";state.textContent=playing?"ON AIR · "+String(current+1).padStart(2,"0")+"/03":(ready?"PAUSED · READY":"TUNING IN");}
+ function loadSong(index,autoplay){current=(index+songs.length)%songs.length;const song=songs[current];title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;pendingPlay=autoplay;if(player&&ready){player.loadVideoById({videoId:song.video});if(autoplay){player.playVideo();playing=true;}else{player.pauseVideo();playing=false;}}else{playing=false;}paint();}
+ function onPlayerReady(){ready=true;if(pendingPlay){player.loadVideoById({videoId:songs[current].video});player.playVideo();playing=true;}paint();}
+ function onPlayerState(event){if(!window.YT)return;if(event.data===window.YT.PlayerState.PLAYING){playing=true;pendingPlay=false;paint();}if(event.data===window.YT.PlayerState.PAUSED){playing=false;paint();}if(event.data===window.YT.PlayerState.ENDED){loadSong(current+1,true);}}
+ window.onYouTubeIframeAPIReady=function(){player=new YT.Player("radio-player",{width:"200",height:"200",videoId:songs[current].video,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0},events:{onReady:onPlayerReady,onStateChange:onPlayerState}});};
+ const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.appendChild(api);
+ function enterPage(){document.body.classList.add("entered");document.title="LIKHA";window.scrollTo({top:0,behavior:"auto"});welcome.classList.add("show");}
  enter.addEventListener("click",enterPage);
- yes.addEventListener("click",function(){
-  welcome.classList.remove("show");
-  selectSong(0,true);
-  document.getElementById("radio-wrap").scrollIntoView({behavior:"smooth",block:"center"});
- });
+ yes.addEventListener("click",function(){welcome.classList.remove("show");loadSong(0,true);radio.scrollIntoView({behavior:"smooth",block:"center"});});
  no.addEventListener("click",function(){welcome.classList.remove("show");});
- buttons.forEach((button)=>button.addEventListener("click",function(){
-  selectSong(Number(button.dataset.song),true);
- }));
+ toggle.addEventListener("click",function(){if(!player||!ready){pendingPlay=true;state.textContent="TUNING IN…";return;}if(playing){player.pauseVideo();}else{player.playVideo();}});
+ prev.addEventListener("click",function(){loadSong(current-1,true);});
+ next.addEventListener("click",function(){loadSong(current+1,true);});
 })();
 </script>
 </body>
