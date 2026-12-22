@@ -94,6 +94,54 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .social-logo{box-shadow:inset 0 1px rgba(255,255,255,.8)}
 @media(max-width:620px){.manga-feature{max-width:100%;transform:rotate(-.5deg)}.manga-feature img{height:clamp(250px,76vw,390px)}}
 
+
+/* navigation, interests and profile — editorial scrapbook refinement */
+.layout{gap:clamp(14px,1.8vw,22px)}
+.left-column{position:sticky;top:16px;align-self:start}
+.left-column .panel{overflow:visible}
+.left-column .panel-head{position:relative;padding:11px 13px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(110deg,#e8d2b9,#f7ecde)}
+.left-column .panel-head:after{content:"";width:26px;height:1px;background:var(--rust2);opacity:.8}
+.left-column .panel-body{padding:12px}
+.nav-list{gap:5px;counter-reset:nav}
+.nav-list a{position:relative;isolation:isolate;min-height:39px;padding:9px 10px 9px 37px;border:1px solid transparent;border-bottom:1px dashed #d8c3a8;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:.01em;transition:background .2s ease,border-color .2s ease,transform .2s ease,color .2s ease}
+.nav-list a:before{counter-increment:nav;content:"0" counter(nav);position:absolute;left:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:19px;height:19px;border:1px solid #d6b99a;border-radius:50%;background:#f8eddf;color:var(--rust);font:9px var(--mono)}
+.nav-list a:after{content:"↗";position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px var(--mono);color:var(--rust);opacity:0;transition:opacity .2s ease,transform .2s ease}
+.nav-list a:hover,.nav-list a.is-active{padding-left:40px;padding-right:25px;border-color:#d7bda0;background:linear-gradient(100deg,#f5e6d5,#fffaf0);color:var(--rust);transform:translateX(2px)}
+.nav-list a:hover:after,.nav-list a.is-active:after{opacity:1;transform:translate(2px,-50%)}
+.nav-list a.is-active{box-shadow:inset 3px 0 0 var(--rust)}
+.left-column .panel:nth-child(2) .panel-body{display:flex;flex-wrap:wrap;gap:7px;padding:14px}
+.tag{position:relative;margin:0;padding:7px 10px 7px 22px;border-radius:2px;background:linear-gradient(145deg,#edf0e8,#e1e9dc);border:1px solid #b9c7af;color:#52634c;font-size:9px;letter-spacing:.035em;box-shadow:0 2px 0 rgba(80,98,74,.08);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.tag:before{content:"✳";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:9px;color:#819477}
+.tag:hover{transform:translateY(-2px) rotate(-1deg);background:#f2f3e9;box-shadow:0 4px 8px rgba(80,98,74,.12)}
+.profile-card{position:relative;isolation:isolate;background:linear-gradient(145deg,#fffdf7,#f8eddf)}
+.profile-card:before{content:"";position:absolute;inset:7px;border:1px solid rgba(166,78,50,.17);pointer-events:none;z-index:-1}
+.profile-card .panel-head{padding:10px 13px;text-align:left;text-transform:uppercase;letter-spacing:.15em;font-size:10px;background:linear-gradient(110deg,#e8d2b9,#f7ecde)}
+.profile-card .panel-head:after{content:"✦  01";font-size:9px;color:#a66b4d;letter-spacing:.08em}
+.profile-card .panel-body{padding:clamp(16px,2.4vw,25px) 14px 18px}
+.profile-art{position:relative;width:min(76%,210px);max-width:210px;aspect-ratio:4/4.3;padding:5px;background:#fff;border:1px solid #cbb18f;outline:1px solid rgba(166,78,50,.25);box-shadow:7px 8px 0 #d6c2a7,0 12px 25px rgba(71,48,29,.1);border-radius:2px;transform:rotate(-2deg);transition:transform .3s ease,box-shadow .3s ease}
+.profile-art:hover{transform:rotate(0) translateY(-4px);box-shadow:9px 12px 0 #d6c2a7,0 16px 28px rgba(71,48,29,.13)}
+.profile-name{position:relative;display:table;margin:17px auto 0!important;padding:0 18px 8px;font:700 clamp(25px,3vw,31px)/1 var(--serif);letter-spacing:-.045em;color:var(--rust)}
+.profile-name:after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--rust2),transparent)}
+.profile-card .panel-body:after{content:"A SMALL CORNER OF MY WORLD";display:block;margin:10px auto 0;color:#917b64;font:9px var(--mono);letter-spacing:.14em}
+.column .panel{border-color:#d1b99a;box-shadow:3px 4px 0 rgba(112,78,49,.09)}
+.column .panel-head span{font-size:9px;opacity:.72;letter-spacing:.02em}
+@media(max-width:900px){.left-column{position:static;top:auto}}
+@media(max-width:620px){
+ .left-column{gap:10px}
+ .left-column .panel-head{padding:9px 11px}
+ .nav-list{grid-template-columns:1fr 1fr;gap:5px}
+ .nav-list a{min-height:43px;padding:8px 8px 8px 31px;font-size:10px}
+ .nav-list a:before{left:7px;width:17px;height:17px;font-size:8px}
+ .nav-list a:hover,.nav-list a.is-active{padding-left:33px;padding-right:18px}
+ .nav-list a:after{right:6px;font-size:9px}
+ .left-column .panel:nth-child(2) .panel-body{gap:6px;padding:11px}
+ .tag{padding:6px 8px 6px 19px;font-size:8px}
+ .tag:before{left:6px}
+ .profile-card .panel-body{padding:16px 10px}
+ .profile-art{width:min(70%,190px)}
+}
+@media(max-width:390px){.nav-list{grid-template-columns:1fr}.nav-list a{min-height:38px}}
+
 </style>
 </head>
 <body>
@@ -132,6 +180,16 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
  enter.addEventListener("click",()=>{document.body.classList.add("entered");document.title="LIKHA — a little corner of the internet";window.scrollTo({top:0,behavior:"instant"});});
  const copy=document.getElementById("copy-link"),status=document.getElementById("copy-status");
  copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);status.textContent="link copied — thank you for visiting!";}catch(e){status.textContent="copy unavailable here — use your browser's share button."; }});
+ const navLinks=[...document.querySelectorAll(".nav-list a")];
+ const sections=navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting) navLinks.forEach(link=>link.classList.toggle("is-active",link.getAttribute("href")==="#"+entry.target.id));
+   });
+  },{rootMargin:"-18% 0px -62% 0px",threshold:0});
+  sections.forEach(section=>observer.observe(section));
+ }
  const topButton=document.getElementById("back-top");
  window.addEventListener("scroll",()=>topButton.classList.toggle("visible",window.scrollY>360),{passive:true});
  topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
