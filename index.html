@@ -142,7 +142,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 
 
 
-</style>
+\n/* Currently into — little interest-label collection */\n.interests-panel .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.interests-panel .panel-head span{font:9px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:none}\n.interests-panel .panel-body{padding:13px 12px 11px;background:linear-gradient(135deg,rgba(255,252,244,.7),rgba(239,230,211,.35))}\n.interest-tags{display:flex;flex-wrap:wrap;gap:7px}\n.interests-panel .tag{display:inline-flex;align-items:center;min-height:29px;margin:0;padding:6px 10px 6px 23px;border:1px solid #c6cdb9;border-radius:3px;background:linear-gradient(135deg,#f0f1e9,#e2e9dc);color:#53634d;font:10px var(--mono);letter-spacing:.025em;box-shadow:0 2px 0 rgba(80,98,74,.09);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}\n.interests-panel .tag:before{left:8px;color:#899879;font-size:10px}\n.interests-panel .tag:nth-child(2n){background:linear-gradient(135deg,#f5e9df,#eee0d2);border-color:#d7c0aa;color:#815e4b}\n.interests-panel .tag:nth-child(2n):before{color:#b17a61}\n.interests-panel .tag:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 4px 0 rgba(80,98,74,.1);border-color:#a9b99f}\n.interest-note{margin:12px 1px 0;padding-top:9px;border-top:1px dashed #d4c2a8;color:#927e6b;font:9px var(--mono);letter-spacing:.045em}\n@media(max-width:520px){.interests-panel .panel-head span{font-size:8px}.interests-panel .tag{min-height:27px;font-size:9px;padding-right:8px}}\n</style>
 </head>
 <body>
 <main id="landing">
@@ -157,7 +157,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
    <aside class="column left-column">
     
     <section class="panel"><div class="panel-head">navigation</div><div class="panel-body nav-list"><a href="#about">about this place</a><a href="#updates">update log</a><a href="#projects">projects & experiments</a><a href="#gallery">little gallery</a><a href="#guestbook">guestbook</a></div></section>
-    <section class="panel"><div class="panel-head">currently into</div><div class="panel-body"><span class="tag">indie web</span><span class="tag">manga</span><span class="tag">music</span><span class="tag">web design</span><span class="tag">nostalgia</span></div></section>
+    <section class="panel interests-panel"><div class="panel-head">currently into <span>little things i like</span></div><div class="panel-body"><div class="interest-tags"><span class="tag">indie web</span><span class="tag">manga</span><span class="tag">music</span><span class="tag">web design</span><span class="tag">nostalgia</span></div><p class="interest-note">collecting small joys &amp; curious things ✧</p></div></section>
    </aside>
    <section class="column main-column">
     <section class="panel profile-card" id="about"><div class="panel-head">profile</div><div class="panel-body"><img class="profile-art" src="assets/photos/anime-girl-winking-portrait.jpg" alt="Profile picture"><h2 class="profile-name">bunii</h2></div></section>
