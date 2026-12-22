@@ -321,7 +321,7 @@ const guestForm=document.getElementById("guestbook-form");
    if(!name||!message)return;
    const title=encodeURIComponent("[Guestbook] "+name);
    const body=encodeURIComponent("### Name / nickname\n"+name+"\n\n### Message\n"+message+"\n\n---\nSubmitted through the LIKHA guestbook.");
-   window.open("https://github.com/dhisjwhd-svg/Indie/issues/new?template=guestbook.yml&title="+title+"&body="+body,"_blank","noopener");
+   window.open("https://github.com/dhisjwhd-svg/Indie/issues/new?title="+title+"&body="+body,"_blank","noopener");
   });
  }
  if(guestList){
