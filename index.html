@@ -129,45 +129,57 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 <script>
 (function(){
  "use strict";
- document.getElementById("enter-button").addEventListener("click",function(){
-  document.body.classList.add("entered");
-  document.title="LIKHA";
-  window.scrollTo({top:0,behavior:"auto"});
- });
+ const enterButton=document.getElementById("enter-button");
  const playButton=document.getElementById("radio-play");
  const radio=document.getElementById("radio-wrap");
  const state=document.getElementById("radio-state");
- const player=document.getElementById("radio-player");
- let ready=false,playing=false;
+ let ytPlayer=null,playerReady=false,playing=false,playRequested=false;
+ function setPlaying(value){
+  playing=value;
+  radio.classList.toggle("is-playing",value);
+  playButton.textContent=value?"Ⅱ":"▶";
+  playButton.setAttribute("aria-label",value?"Pause Cleopatra's Dream":"Play Cleopatra's Dream");
+  state.textContent=value?"ON AIR":(playRequested?"LOADING":"STANDBY");
+ }
  window.onYouTubeIframeAPIReady=function(){
-  ready=true;
+  ytPlayer=new YT.Player("radio-player",{
+   videoId:"0C9_-h0UZgg",
+   playerVars:{playsinline:1,origin:window.location.origin,controls:0,rel:0},
+   events:{
+    onReady:function(){
+     playerReady=true;
+     if(playRequested){ytPlayer.playVideo();}
+    },
+    onStateChange:function(event){
+     if(event.data===YT.PlayerState.PLAYING){setPlaying(true);}
+     else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){setPlaying(false);}
+    },
+    onError:function(){state.textContent="OPEN YOUTUBE";setPlaying(false);}
+   }
+  });
  };
  const api=document.createElement("script");
  api.src="https://www.youtube.com/iframe_api";
  document.head.appendChild(api);
- function command(func){
-  if(!ready){
-   player.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");
+ function startMusic(){
+  playRequested=true;
+  state.textContent="LOADING";
+  if(playerReady){ytPlayer.playVideo();}
+ }
+ enterButton.addEventListener("click",function(){
+  document.body.classList.add("entered");
+  document.title="LIKHA";
+  window.scrollTo({top:0,behavior:"auto"});
+  startMusic();
+ });
+ playButton.addEventListener("click",function(){
+  if(!playerReady){
+   playRequested=true;
+   state.textContent="LOADING";
    return;
   }
-  player.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");
- }
- playButton.addEventListener("click",function(){
-  if(!playing){
-   command("playVideo");
-   playing=true;
-   radio.classList.add("is-playing");
-   playButton.textContent="Ⅱ";
-   playButton.setAttribute("aria-label","Pause Cleopatra's Dream");
-   state.textContent="ON AIR";
-  }else{
-   command("pauseVideo");
-   playing=false;
-   radio.classList.remove("is-playing");
-   playButton.textContent="▶";
-   playButton.setAttribute("aria-label","Play Cleopatra's Dream");
-   state.textContent="PAUSED";
-  }
+  if(playing){ytPlayer.pauseVideo();}
+  else{playRequested=true;ytPlayer.playVideo();}
  });
 })();
 </script>
