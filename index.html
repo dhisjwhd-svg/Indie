@@ -34,21 +34,47 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .manga-shot-one{left:3%;top:-18px;z-index:2;transform:rotate(-4deg)}
 .manga-shot-two{right:3%;top:auto;bottom:-18px;z-index:3;transform:rotate(4deg)}
 
-
-body.entered #landing{display:none}
-body.entered #blank-view{display:block}
+/* Small vintage tabletop radio */
+.radio-wrap{width:min(100%,440px);margin:86px 0 40px 10px;transform:rotate(-.35deg)}
+.radio-label{font:700 10px/1.4 Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#76624b;margin:0 0 10px 5px}
+.vintage-radio{position:relative;padding:15px 16px 13px;border:2px solid #3e3024;border-radius:9px;background:linear-gradient(145deg,#d7c09a,#b79b70 48%,#9d8058);box-shadow:inset 0 2px 2px rgba(255,255,255,.65),inset 0 -4px 8px rgba(48,30,14,.22),7px 8px 0 #28231d,0 12px 24px rgba(0,0,0,.12)}
+.vintage-radio:before{content:"";position:absolute;inset:5px;border:1px solid rgba(67,46,27,.45);border-radius:5px;pointer-events:none}
+.radio-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#34291e}
+.radio-brand{font:900 13px Georgia,serif;letter-spacing:.19em;text-shadow:0 1px rgba(255,255,255,.4)}
+.radio-status{font:700 8px monospace;letter-spacing:.18em}
+.radio-face{display:grid;grid-template-columns:1fr 105px;gap:13px;align-items:center;padding:11px;border:1px solid #4e3d2a;border-radius:4px;background:linear-gradient(110deg,#292b26,#414139 55%,#22231f);box-shadow:inset 0 2px 7px #111}
+.radio-tuning{min-width:0}
+.radio-frequency{display:flex;justify-content:space-between;color:#d9c89e;font:9px monospace;letter-spacing:.08em;margin-bottom:7px}
+.radio-window{height:32px;position:relative;overflow:hidden;border:1px solid #a78c5d;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(224,196,139,.45) 19px 20px),linear-gradient(#20241f,#303329);box-shadow:inset 0 0 10px #111}
+.radio-window:after{content:"";position:absolute;left:52%;top:0;bottom:0;width:2px;background:#e9bd72;box-shadow:0 0 7px #f3c77e}
+.radio-station{margin-top:6px;color:#e9d6ad;font:10px Georgia,serif;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-speaker{height:79px;border:1px solid #4d3b29;border-radius:3px;background:repeating-linear-gradient(0deg,#30271e 0 2px,#a58a63 2px 3px,#473827 3px 5px);box-shadow:inset 0 0 9px #17130f;position:relative}
+.radio-speaker:after{content:"";position:absolute;inset:7px;border:1px solid rgba(218,190,143,.28);border-radius:2px}
+.radio-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.radio-play{width:38px;height:34px;flex:0 0 auto;border:1px solid #35291d;border-radius:4px;background:linear-gradient(#f0dfbd,#bda27a);color:#332719;font-size:14px;cursor:pointer;box-shadow:0 2px 0 #493725}
+.radio-play:active{transform:translateY(1px);box-shadow:0 1px 0 #493725}
+.radio-track{min-width:0;flex:1;color:#34291e}
+.radio-track strong{display:block;font:700 12px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-track span{display:block;margin-top:3px;font:9px monospace;letter-spacing:.1em;opacity:.8}
+.radio-knob{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:2px solid #5a432b;background:radial-gradient(circle at 35% 30%,#f2dfb8,#8d7049 65%,#493622);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.7)}
+.radio-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#4c3927;font:8px monospace;letter-spacing:.13em}
+.radio-led{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5d3b22;margin-right:5px;box-shadow:0 0 3px #402819}
+.radio-wrap.is-playing .radio-led{background:#8b281c;box-shadow:0 0 8px #e45b36}
+.radio-wrap.is-playing .radio-play{background:linear-gradient(#f6e5c5,#d3b17c)}
+.radio-player{position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none;left:-10px;top:-10px}
 @media(max-width:700px){
  #blank-view{padding:25px 17px}
  .profile-panel{width:100%;aspect-ratio:2.35/1;padding:6px;border-width:3px;box-shadow:7px 8px 0 #171717}
  .profile-panel:before{inset:6px;background-size:4px 4px}
  .profile-avatar{left:16px;bottom:-42px;width:92px;border-width:4px}
-  .profile-rectangle{height:3.4in;margin-top:70px;width:calc(100vw - 34px)}
+ .profile-rectangle{height:3.4in;margin-top:70px;width:calc(100vw - 34px)}
  .manga-shot{top:-16px;height:1.65in;width:34%;padding:4px;border-width:2px;box-shadow:4px 5px 0 #171717}
  .manga-shot-one{left:3%;top:-12px;transform:rotate(-3deg)}
  .manga-shot-two{right:3%;top:auto;bottom:-12px;transform:rotate(3deg)}
+ .radio-wrap{margin:76px auto 35px;width:min(100%,390px)}
+ .radio-face{grid-template-columns:1fr 84px;gap:9px;padding:9px}
+ .radio-speaker{height:72px}
 }
-body.entered #landing{display:none}
-body.entered #blank-view{display:block}
 @keyframes landingEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){
  #landing{grid-template-columns:1fr;grid-template-rows:54vh 46vh}
@@ -80,6 +106,23 @@ body.entered #blank-view{display:block}
    <div class="manga-shot manga-shot-one"><img src="assets/photos/F894EE01-C69C-4735-BFC2-6BBD30DB2F7E.gif" alt="Animated manga panel one"></div>
    <div class="manga-shot manga-shot-two"><img src="assets/photos/FB0ACEEE-2212-4432-8ED5-C04D0C9C0E88.gif" alt="Animated manga panel two"></div>
   </div>
+  <section class="radio-wrap" id="radio-wrap" aria-label="Vintage radio music player">
+   <p class="radio-label">✳ a little radio for the page</p>
+   <div class="vintage-radio">
+    <div class="radio-top"><span class="radio-brand">LIKHA RADIO</span><span class="radio-status">FM · 88—108</span></div>
+    <div class="radio-face">
+     <div class="radio-tuning"><div class="radio-frequency"><span>88</span><span>92</span><span>98</span><span>104</span><span>108</span></div><div class="radio-window"></div><div class="radio-station">NIGHT JAZZ · TOKYO</div></div>
+     <div class="radio-speaker" aria-hidden="true"></div>
+    </div>
+    <div class="radio-controls">
+     <button class="radio-play" id="radio-play" type="button" aria-label="Play Cleopatra's Dream">▶</button>
+     <div class="radio-track"><strong>Cleopatra's Dream</strong><span>BOHEMIANVOODOO · AROMATIC</span></div>
+     <span class="radio-knob" aria-hidden="true"></span>
+    </div>
+    <div class="radio-bottom"><span><i class="radio-led"></i><span id="radio-state">STANDBY</span></span><span>STEREO · 2014</span></div>
+   </div>
+   <iframe class="radio-player" id="radio-player" title="Cleopatra's Dream by bohemianvoodoo on YouTube" src="https://www.youtube-nocookie.com/embed/0C9_-h0UZgg?enablejsapi=1&origin=https://dhisjwhd-svg.github.io&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
  </section>
 </main>
 <script>
@@ -89,6 +132,41 @@ body.entered #blank-view{display:block}
   document.body.classList.add("entered");
   document.title="LIKHA";
   window.scrollTo({top:0,behavior:"auto"});
+ });
+ const playButton=document.getElementById("radio-play");
+ const radio=document.getElementById("radio-wrap");
+ const state=document.getElementById("radio-state");
+ const player=document.getElementById("radio-player");
+ let ready=false,playing=false;
+ window.onYouTubeIframeAPIReady=function(){
+  ready=true;
+ };
+ const api=document.createElement("script");
+ api.src="https://www.youtube.com/iframe_api";
+ document.head.appendChild(api);
+ function command(func){
+  if(!ready){
+   player.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");
+   return;
+  }
+  player.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");
+ }
+ playButton.addEventListener("click",function(){
+  if(!playing){
+   command("playVideo");
+   playing=true;
+   radio.classList.add("is-playing");
+   playButton.textContent="Ⅱ";
+   playButton.setAttribute("aria-label","Pause Cleopatra's Dream");
+   state.textContent="ON AIR";
+  }else{
+   command("pauseVideo");
+   playing=false;
+   radio.classList.remove("is-playing");
+   playButton.textContent="▶";
+   playButton.setAttribute("aria-label","Play Cleopatra's Dream");
+   state.textContent="PAUSED";
+  }
  });
 })();
 </script>
