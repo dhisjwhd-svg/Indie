@@ -1,246 +1,29 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIKHA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,30,1;9..144,900,30,1&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><title>INDIE — a little corner of the internet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,30,1;9..144,900,30,1&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f5f1e8}
-body{min-height:100vh;color:#151515;font-family:Arial,Helvetica,sans-serif}
-body.entered #landing{display:none}body.entered #blank-view{display:block}
-#landing{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;animation:landingEnter .75s cubic-bezier(.2,.75,.25,1) both}
-.art-side{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,5rem);overflow:hidden}
-.manga-panel{width:min(78%,510px);height:min(78vh,680px);position:relative;transform:rotate(-4deg);border:clamp(7px,1.1vw,12px) solid #171717;background:#fff;box-shadow:13px 14px 0 #171717;overflow:hidden}
-.manga-panel:before{content:"";position:absolute;inset:0;border:2px solid rgba(255,255,255,.85);z-index:1;pointer-events:none}
-.manga-panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.title-side{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(2rem,7vw,7rem)}
-h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font-family:"Fraunces",Georgia,serif;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spacing:-.075em;font-weight:900;font-variation-settings:"SOFT" 30,"WONK" 1}
-.enter{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:15px 27px;border:2px solid #171717;background:#fff;color:#171717;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .2s}
-.enter:hover{background:#171717;color:#fff;transform:translateY(-3px)}
-.enter:focus-visible{outline:3px solid #777;outline-offset:6px}
-#blank-view{display:none;min-height:100vh;width:100%;background:#fff;padding:clamp(28px,5vw,64px) clamp(18px,4vw,52px)}
-.profile-wrap{width:min(100%,820px);margin:0 auto 0 0}
-.profile-panel{position:relative;width:min(100%,720px);aspect-ratio:2.55/1;padding:8px;border:4px solid #171717;background:#fff;box-shadow:10px 11px 0 #171717;transform:rotate(-.5deg);isolation:isolate}
-.profile-panel:before{content:"";position:absolute;inset:8px;z-index:1;pointer-events:none;background-image:radial-gradient(#171717 0.65px,transparent 0.8px);background-size:5px 5px;opacity:.14;mix-blend-mode:multiply}
-.profile-panel:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.8);pointer-events:none}
-.profile-banner{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.06) saturate(.9)}
-.profile-avatar{position:absolute;z-index:2;left:24px;bottom:-52px;width:116px;aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #171717;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 0 0 2px #e8e8e8;object-fit:cover;overflow:hidden}
-.profile-rectangle{position:relative;width:min(12in,calc(100vw - 36px));height:4in;margin-top:82px;border:3px solid #171717;background:#fff;box-shadow:7px 8px 0 #171717;transform:rotate(.25deg)}
-.manga-shot{position:absolute;top:-24px;width:31%;height:2.35in;padding:6px;border:3px solid #171717;background:#fff;box-shadow:6px 7px 0 rgba(0,0,0,.85);overflow:hidden}
-.manga-shot img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.92)}
-.manga-shot-one{left:3%;top:-18px;z-index:2;transform:rotate(-4deg)}
-.manga-shot-two{right:3%;top:auto;bottom:-18px;z-index:3;transform:rotate(4deg)}
-
-/* Small vintage tabletop radio */
-.radio-wrap{width:min(100%,440px);margin:86px 0 40px 10px;transform:rotate(-.35deg)}
-.radio-label{font:700 10px/1.4 Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#76624b;margin:0 0 10px 5px}
-.vintage-radio{position:relative;padding:15px 16px 13px;border:2px solid #3e3024;border-radius:9px;background:linear-gradient(145deg,#d7c09a,#b79b70 48%,#9d8058);box-shadow:inset 0 2px 2px rgba(255,255,255,.65),inset 0 -4px 8px rgba(48,30,14,.22),7px 8px 0 #28231d,0 12px 24px rgba(0,0,0,.12)}
-.vintage-radio:before{content:"";position:absolute;inset:5px;border:1px solid rgba(67,46,27,.45);border-radius:5px;pointer-events:none}
-.radio-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#34291e}
-.radio-brand{font:900 13px Georgia,serif;letter-spacing:.19em;text-shadow:0 1px rgba(255,255,255,.4)}
-.radio-status{font:700 8px monospace;letter-spacing:.18em}
-.radio-face{display:grid;grid-template-columns:1fr 105px;gap:13px;align-items:center;padding:11px;border:1px solid #4e3d2a;border-radius:4px;background:linear-gradient(110deg,#292b26,#414139 55%,#22231f);box-shadow:inset 0 2px 7px #111}
-.radio-tuning{min-width:0}
-.radio-frequency{display:flex;justify-content:space-between;color:#d9c89e;font:9px monospace;letter-spacing:.08em;margin-bottom:7px}
-.radio-window{height:32px;position:relative;overflow:hidden;border:1px solid #a78c5d;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(224,196,139,.45) 19px 20px),linear-gradient(#20241f,#303329);box-shadow:inset 0 0 10px #111}
-.radio-window:after{content:"";position:absolute;left:52%;top:0;bottom:0;width:2px;background:#e9bd72;box-shadow:0 0 7px #f3c77e}
-.radio-station{margin-top:6px;color:#e9d6ad;font:10px Georgia,serif;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.radio-speaker{height:79px;border:1px solid #4d3b29;border-radius:3px;background:repeating-linear-gradient(0deg,#30271e 0 2px,#a58a63 2px 3px,#473827 3px 5px);box-shadow:inset 0 0 9px #17130f;position:relative}
-.radio-speaker:after{content:"";position:absolute;inset:7px;border:1px solid rgba(218,190,143,.28);border-radius:2px}
-.radio-controls{display:flex;align-items:center;gap:8px;margin-top:13px;padding:9px 8px;border:1px solid rgba(67,46,27,.5);border-radius:4px;background:linear-gradient(180deg,rgba(255,239,207,.5),rgba(93,67,39,.12));box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 2px 3px rgba(45,30,15,.12)}
-.radio-transport{display:flex;align-items:center;gap:5px;flex:0 0 auto}
-.radio-button{display:grid;place-items:center;width:34px;height:31px;padding:0;border:1px solid #493724;border-radius:4px;background:linear-gradient(180deg,#f2e2c3 0%,#c0a47a 100%);color:#3b2a1b;font:700 14px Georgia,serif;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 2px 0 #60462c,0 3px 4px rgba(0,0,0,.18);text-shadow:0 1px rgba(255,255,255,.65);transition:transform .12s,filter .12s}
-.radio-button:hover{filter:brightness(1.08)}
-.radio-button:active{transform:translateY(2px);box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 #60462c}
-.radio-button.main{width:39px;height:35px;background:linear-gradient(180deg,#f8e9c9,#d1ad75);font-size:16px}
-.radio-button:focus-visible{outline:2px solid #513b28;outline-offset:3px}
-.radio-controls .radio-track{padding-left:4px}
-.radio-track{min-width:0;flex:1;color:#34291e}
-.radio-track strong{display:block;font:700 12px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.radio-track span{display:block;margin-top:3px;font:9px monospace;letter-spacing:.1em;opacity:.8}
-.radio-knob{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:2px solid #5a432b;background:radial-gradient(circle at 35% 30%,#f2dfb8,#8d7049 65%,#493622);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.7)}
-.radio-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#4c3927;font:8px monospace;letter-spacing:.13em}
-.radio-progress{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:7px;margin:11px 2px 0;color:#493725;font:9px monospace;font-variant-numeric:tabular-nums}
-.radio-progress input,.radio-volume input{width:100%;accent-color:#6f4d31;cursor:pointer}
-.radio-progress input{height:4px}
-.radio-extras{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 2px 0;color:#493725;font:9px monospace;letter-spacing:.08em}
-.radio-volume{display:flex;align-items:center;gap:7px;width:118px}
-.radio-volume input{min-width:0}
-.radio-wrap.is-playing .radio-progress input{accent-color:#8b281c}
-
-.radio-led{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5d3b22;margin-right:5px;box-shadow:0 0 3px #402819}
-.radio-wrap.is-playing .radio-led{background:#8b281c;box-shadow:0 0 8px #e45b36;animation:ledPulse 1.4s ease-in-out infinite}
-.radio-wrap.is-playing .radio-speaker{animation:speakerPulse .8s ease-in-out infinite alternate}
-.radio-wrap.is-playing .radio-window:after{animation:dialDrift 3s ease-in-out infinite alternate}
-.radio-player{position:fixed!important;left:-10000px!important;top:0!important;width:200px!important;height:200px!important;min-width:200px;min-height:200px;overflow:hidden;opacity:.01;pointer-events:none}
-.radio-player iframe{display:block;width:200px;height:200px;border:0}
-@keyframes ledPulse{50%{opacity:.45}}
-@keyframes speakerPulse{from{filter:brightness(.95)}to{filter:brightness(1.18)}}
-@keyframes dialDrift{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
-@media(max-width:700px){
- #blank-view{padding:25px 17px}
- .profile-panel{width:100%;aspect-ratio:2.35/1;padding:6px;border-width:3px;box-shadow:7px 8px 0 #171717}
- .profile-panel:before{inset:6px;background-size:4px 4px}
- .profile-avatar{left:16px;bottom:-42px;width:92px;border-width:4px}
- .profile-rectangle{height:3.4in;margin-top:70px;width:calc(100vw - 34px)}
- .manga-shot{top:-16px;height:1.65in;width:34%;padding:4px;border-width:2px;box-shadow:4px 5px 0 #171717}
- .manga-shot-one{left:3%;top:-12px;transform:rotate(-3deg)}
- .manga-shot-two{right:3%;top:auto;bottom:-12px;transform:rotate(3deg)}
- .radio-wrap{margin:76px auto 35px;width:min(100%,390px)}
- .radio-face{grid-template-columns:1fr 84px;gap:9px;padding:9px}
- .radio-speaker{height:72px}
-}
-@keyframes landingEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:700px){
- #landing{grid-template-columns:1fr;grid-template-rows:54vh 46vh}
- .art-side{min-height:0;height:54vh;padding:1.5rem}
- .manga-panel{width:min(72%,360px);height:46vh;max-height:430px}
- .title-side{min-height:0;height:46vh;align-items:center;text-align:center;padding:1.5rem}
- h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
-}
-@media(prefers-reduced-motion:reduce){#landing{animation:none}.enter{transition:none}}
-
-/* Welcome note */
-.welcome-backdrop{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(34,27,20,.28);backdrop-filter:blur(5px)}
-.welcome-backdrop.show{display:grid;animation:welcomeFade .35s ease both}
-.welcome-card{position:relative;width:min(100%,390px);padding:27px 25px 22px;border:1px solid #8c674b;border-radius:5px;background:linear-gradient(145deg,#fffdf7,#eee3d1);color:#493628;box-shadow:0 18px 55px rgba(39,26,16,.24),inset 0 0 0 5px rgba(255,255,255,.65)}
-.welcome-card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(147,104,68,.3);pointer-events:none}
-.welcome-kicker{position:relative;margin:0 0 9px;color:#a66c4c;font:700 9px/1.5 monospace;letter-spacing:.24em;text-transform:uppercase}
-.welcome-title{position:relative;margin:0;color:#6e4937;font:900 clamp(27px,7vw,35px)/1.08 "Fraunces",Georgia,serif;letter-spacing:-.055em;text-shadow:1px 2px 0 rgba(151,105,72,.13)}
-.welcome-copy{position:relative;margin:13px 0 19px;color:#79634f;font:italic 12px/1.6 Georgia,serif;letter-spacing:.035em}
-.welcome-actions{position:relative;display:flex;gap:10px}
-.welcome-actions button{flex:1;padding:11px 15px;border:1px solid #76543d;border-radius:3px;background:#78533c;color:#fff8ec;font:700 10px monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s}
-.welcome-actions button:hover{transform:translateY(-2px);background:#513b2d}
-.welcome-actions .welcome-no{background:transparent;color:#78533c}
-.welcome-actions .welcome-no:hover{background:#eadcc9}
-@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
-
-/* Refined compact radio proportions */
-.radio-wrap{width:min(100%,360px);margin:68px 0 32px 7px;transform:rotate(-.2deg)}
-.radio-label{font-size:9px;margin:0 0 8px 4px;letter-spacing:.2em}
-.vintage-radio{padding:12px 13px 11px;border-radius:8px;box-shadow:inset 0 2px 2px rgba(255,255,255,.65),inset 0 -4px 8px rgba(48,30,14,.22),5px 6px 0 #28231d,0 10px 20px rgba(0,0,0,.11)}
-.radio-top{margin-bottom:8px}
-.radio-brand{font-size:12px;letter-spacing:.17em}
-.radio-status{font-size:7px}
-.radio-face{grid-template-columns:minmax(0,1fr) 82px;gap:10px;padding:9px}
-.radio-frequency{font-size:8px;margin-bottom:6px}
-.radio-window{height:27px}
-.radio-station{font-size:9px;margin-top:5px}
-.radio-speaker{height:65px}
-.radio-controls{gap:7px;margin-top:10px;padding:7px 7px}
-.radio-transport{gap:4px}
-.radio-button{width:29px;height:27px;font-size:12px}
-.radio-button.main{width:34px;height:31px;font-size:15px}
-.radio-track{padding-left:2px}
-.radio-track strong{font-size:11px}
-.radio-track span{font-size:8px;letter-spacing:.07em}
-.radio-knob{width:26px;height:26px}
-.radio-progress{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px;margin-top:9px;font-size:8px}
-.radio-extras{margin-top:7px;font-size:8px}
-.radio-volume{width:102px;gap:6px}
-.radio-bottom{margin-top:8px;font-size:7px}
-@media(max-width:700px){
- .radio-wrap{width:min(100%,340px);margin:68px auto 30px}
- .radio-face{grid-template-columns:minmax(0,1fr) 76px;gap:8px;padding:8px}
- .radio-speaker{height:61px}
- .radio-controls{gap:6px}
- .radio-button{width:28px;height:26px}
- .radio-button.main{width:33px;height:30px}
- .radio-track strong{font-size:10px}
- .radio-track span{font-size:7px}
- .radio-volume{width:94px}
-}
-
-</style>
-</head>
-<body>
-<div class="welcome-backdrop" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
- <div class="welcome-card">
-  <p class="welcome-kicker">✳ a little corner of the internet</p>
-  <h2 class="welcome-title" id="welcome-title">Welcome to my indie web!</h2>
-  <p class="welcome-copy">Want to listen to some of my favorite music?</p>
-  <div class="welcome-actions"><button id="welcome-yes" type="button">Yes, play</button><button class="welcome-no" id="welcome-no" type="button">No, thanks</button></div>
- </div>
-</div>
-<main id="landing">
- <section class="art-side" aria-label="Manga-style image panel">
-  <div class="manga-panel"><img src="assets/photos/IMG_0630.jpeg" alt=""></div>
- </section>
- <section class="title-side">
-  <h1>LIKHA</h1>
-  <button class="enter" id="enter-button" type="button">Enter</button>
- </section>
-</main>
-<main id="blank-view" aria-label="Profile page">
- <section class="profile-wrap" aria-label="Profile banner">
-  <div class="profile-panel">
-   <img class="profile-banner" src="assets/photos/C1174BA4-2CBA-4841-9258-2A46CEDF41D3.gif" alt="Animated vinyl record banner">
-   <img class="profile-avatar" src="https://raw.githubusercontent.com/dhisjwhd-svg/Niche/main/assets/anime-girl-winking-portrait.jpg" alt="Moon D. Flower profile artwork">
-  </div>
-  <div class="profile-rectangle" aria-label="Decorative rectangle with two overlapping angled manga panels">
-   <div class="manga-shot manga-shot-one"><img src="assets/photos/F894EE01-C69C-4735-BFC2-6BBD30DB2F7E.gif" alt="Animated manga panel one"></div>
-   <div class="manga-shot manga-shot-two"><img src="assets/photos/FB0ACEEE-2212-4432-8ED5-C04D0C9C0E88.gif" alt="Animated manga panel two"></div>
-  </div>
-  <section class="radio-wrap" id="radio-wrap" aria-label="Vintage radio music player">
-   <p class="radio-label">✳ a little radio for the page</p>
-   <div class="vintage-radio">
-    <div class="radio-top"><span class="radio-brand">LIKHA RADIO</span><span class="radio-status">FM · 88—108</span></div>
-    <div class="radio-face">
-     <div class="radio-tuning"><div class="radio-frequency"><span>88</span><span>92</span><span>98</span><span>104</span><span>108</span></div><div class="radio-window"></div><div class="radio-station" id="radio-station">NIGHT JAZZ · TOKYO</div></div>
-     <div class="radio-speaker" aria-hidden="true"></div>
-    </div>
-    <div class="radio-controls">
-     <div class="radio-transport" aria-label="Radio playback controls">
-      <button class="radio-button" id="radio-prev" type="button" aria-label="Previous song" title="Previous song">◀|</button>
-      <button class="radio-button main" id="radio-toggle" type="button" aria-label="Play" title="Play">▶</button>
-      <button class="radio-button" id="radio-next" type="button" aria-label="Next song" title="Next song">|▶</button>
-     </div>
-     <div class="radio-track"><strong id="radio-title">Cleopatra's Dream</strong><span id="radio-artist">BOHEMIANVOODOO · AROMATIC</span></div>
-    </div>
-    <div class="radio-progress"><span id="radio-current">0:00</span><input id="radio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track"><span id="radio-duration">0:00</span></div>
-    <div class="radio-extras"><span id="radio-quality">YOUTUBE AUDIO · READY</span><label class="radio-volume">VOL <input id="radio-volume" type="range" min="0" max="100" value="70" aria-label="Volume"></label></div>
-    <div class="radio-bottom"><span><i class="radio-led"></i><span id="radio-state">CHOOSE A SONG BELOW</span></span><span>STEREO · LIKHA</span></div>
-   </div>
-   <div id="radio-player" class="radio-player" aria-hidden="true"></div>
-  </section>
- </section>
-</main>
-<script>
-(function(){
- "use strict";
- const welcome=document.getElementById("welcome"),yes=document.getElementById("welcome-yes"),no=document.getElementById("welcome-no"),enter=document.getElementById("enter-button");
- const title=document.getElementById("radio-title"),artist=document.getElementById("radio-artist"),station=document.getElementById("radio-station"),state=document.getElementById("radio-state"),radio=document.getElementById("radio-wrap");
- const toggle=document.getElementById("radio-toggle"),prev=document.getElementById("radio-prev"),next=document.getElementById("radio-next");
- const seek=document.getElementById("radio-seek"),volume=document.getElementById("radio-volume"),currentTime=document.getElementById("radio-current"),durationTime=document.getElementById("radio-duration"),quality=document.getElementById("radio-quality");
- const songs=[
-  {title:"Cleopatra's Dream",artist:"BOHEMIANVOODOO · OFFICIAL AUDIO",station:"NIGHT JAZZ · TOKYO",video:"0C9_-h0UZgg"},
-  {title:"From The Start",artist:"LAUFEY · OFFICIAL AUDIO",station:"BOSSA NOVA · REYKJAVÍK",video:"VArOUfVOjqI"},
-  {title:"La Noche Es Corta",artist:"LOS TEJEDAS · OFFICIAL RELEASE",station:"MÚSICA MEXICANA",video:"D2TwiTjECjE"}
- ];
- let current=0,player=null,ready=false,playing=false,pendingPlay=false,userSeeking=false,progressTimer=null;
- const formatTime=value=>{if(!Number.isFinite(value)||value<0)return "0:00";const n=Math.floor(value);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");};
- function paint(){const song=songs[current];title.textContent=song.title;artist.textContent=song.artist;station.textContent=song.station;radio.classList.toggle("is-playing",playing);toggle.textContent=playing?"Ⅱ":"▶";toggle.setAttribute("aria-label",playing?"Pause":"Play");toggle.title=playing?"Pause":"Play";state.textContent=playing?"ON AIR · "+String(current+1).padStart(2,"0")+"/03":(ready?"PAUSED · READY":"CONNECTING");quality.textContent=playing?"LIVE AUDIO · STEREO":"YOUTUBE AUDIO · "+(ready?"READY":"CONNECTING");}
- function updateProgress(){if(!player||!ready)return;let duration=0,now=0;try{duration=player.getDuration()||0;now=player.getCurrentTime()||0;}catch(e){return;}if(!userSeeking){seek.value=duration?String(Math.round(now/duration*1000)):0;}currentTime.textContent=formatTime(now);durationTime.textContent=formatTime(duration);}
- function loadSong(index,autoplay){current=(index+songs.length)%songs.length;playing=false;pendingPlay=!!autoplay;paint();currentTime.textContent="0:00";durationTime.textContent="0:00";seek.value="0";if(player&&ready){player.loadVideoById({videoId:songs[current].video});if(autoplay){state.textContent="BUFFERING · "+songs[current].title;}else{player.pauseVideo();}}}
- function onPlayerReady(){ready=true;try{player.setVolume(Number(volume.value));}catch(e){}if(pendingPlay){player.playVideo();state.textContent="BUFFERING · TUNING IN";}else{player.cueVideoById(songs[current].video);}paint();updateProgress();if(progressTimer)clearInterval(progressTimer);progressTimer=setInterval(updateProgress,500);}
- function onPlayerState(event){if(!window.YT)return;const states=window.YT.PlayerState;if(event.data===states.PLAYING){playing=true;pendingPlay=false;paint();}else if(event.data===states.PAUSED){playing=false;paint();}else if(event.data===states.BUFFERING){state.textContent="BUFFERING · PLEASE WAIT";}else if(event.data===states.CUED){playing=false;paint();updateProgress();}else if(event.data===states.ENDED){loadSong(current+1,true);}}
- window.onYouTubeIframeAPIReady=function(){player=new YT.Player("radio-player",{width:"200",height:"200",videoId:songs[current].video,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},events:{onReady:onPlayerReady,onStateChange:onPlayerState,onError:function(){ready=false;playing=false;pendingPlay=false;state.textContent="TRACK UNAVAILABLE · TRY NEXT";quality.textContent="STREAM UNAVAILABLE";paint();}}});};
- const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.appendChild(api);
- function enterPage(){document.body.classList.add("entered");document.title="LIKHA";window.scrollTo({top:0,behavior:"auto"});welcome.classList.add("show");}
- enter.addEventListener("click",enterPage);
- yes.addEventListener("click",function(){welcome.classList.remove("show");loadSong(0,true);radio.scrollIntoView({behavior:"smooth",block:"center"});});
- no.addEventListener("click",function(){welcome.classList.remove("show");});
- toggle.addEventListener("click",function(){if(!player||!ready){pendingPlay=true;state.textContent="CONNECTING · TAP PLAY AGAIN";return;}if(playing){player.pauseVideo();}else{pendingPlay=true;player.playVideo();state.textContent="BUFFERING · TUNING IN";}});
- prev.addEventListener("click",function(){loadSong(current-1,true);});
- next.addEventListener("click",function(){loadSong(current+1,true);});
- seek.addEventListener("input",function(){userSeeking=true;const duration=player&&ready?player.getDuration()||0:0;currentTime.textContent=formatTime(duration*(Number(seek.value)/1000));});
- seek.addEventListener("change",function(){const duration=player&&ready?player.getDuration()||0:0;if(duration&&player){player.seekTo(duration*(Number(seek.value)/1000),true);}userSeeking=false;updateProgress();});
- volume.addEventListener("input",function(){if(player&&ready)player.setVolume(Number(volume.value));});
-})();
-</script>
-</body>
-</html>
+:root{--ink:#171717;--accent:#a94f32;--line:3px solid var(--ink);--shadow:7px 8px 0 var(--ink)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:#fff;color:var(--ink);font-family:"Space Grotesk",Arial,sans-serif}button{font:inherit;-webkit-tap-highlight-color:transparent}
+#landing{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;animation:arrive .7s ease both}.art-side{min-height:100svh;display:grid;place-items:center;padding:clamp(24px,5vw,70px)}.manga-cover{position:relative;width:min(76%,490px);height:min(76vh,650px);border:10px solid var(--ink);background:#eee;box-shadow:14px 15px 0 var(--ink);transform:rotate(-3deg);overflow:hidden}.manga-cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;opacity:.11;mix-blend-mode:multiply}.manga-cover img{width:100%;height:100%;display:block;object-fit:cover}.title-side{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(25px,7vw,100px)}h1{font:900 clamp(5rem,12vw,11rem)/.8 "Fraunces",Georgia,serif;letter-spacing:-.09em;color:var(--accent);margin:0 0 42px;text-shadow:3px 4px 0 #eadbd4}.enter{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:14px 27px;font:500 11px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:.18s}.enter:hover{background:var(--ink);color:#fff;transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+#site{display:none;min-height:100vh;background:#fff}body.entered #landing{display:none}body.entered #site{display:block}.site-shell{width:min(1180px,calc(100% - 40px));margin:auto;padding:26px 0 70px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:2px solid var(--ink);padding:5px 0 17px;margin-bottom:35px}.wordmark{font:900 23px "Fraunces",Georgia,serif;letter-spacing:-.07em;color:var(--accent)}.edition,.micro{font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#666}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch;margin-bottom:35px}.hero-copy{border:var(--line);box-shadow:var(--shadow);padding:clamp(23px,4vw,46px);position:relative;overflow:hidden}.hero-copy:after{content:"";position:absolute;width:180px;height:180px;right:-70px;bottom:-90px;border:2px solid #ddd;border-radius:50%;box-shadow:0 0 0 12px #f7f7f7,0 0 0 25px #eee;pointer-events:none}.kicker{font:10px "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase;color:#777;margin:0 0 16px}.hero h2{font:700 clamp(32px,5vw,58px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.07em;margin:0;max-width:600px}.hero h2 em{font-family:"Fraunces",Georgia,serif;color:var(--accent);font-style:normal}.hero-note{border:var(--line);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1deg);background:repeating-linear-gradient(135deg,#fff 0 9px,#f8f8f8 9px 10px)}.note-stamp{align-self:flex-end;border:2px solid var(--accent);color:var(--accent);padding:7px 10px;font:10px "DM Mono",monospace;transform:rotate(7deg)}.note-text{font:700 clamp(20px,3vw,32px)/1.1 "Fraunces",Georgia,serif;max-width:250px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 18px}.section-head h3{font:700 22px "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:0}.section-head span{font:10px "DM Mono",monospace;color:#777}.panel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.nav-panel{position:relative;display:flex;min-height:176px;flex-direction:column;justify-content:space-between;text-align:left;padding:17px;border:var(--line);background:#fff;color:var(--ink);box-shadow:5px 6px 0 var(--ink);cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}.nav-panel:nth-child(2n){transform:rotate(.7deg)}.nav-panel:nth-child(3n){transform:rotate(-.8deg)}.nav-panel:hover,.nav-panel:focus-visible{transform:translate(-3px,-4px) rotate(0);box-shadow:9px 10px 0 var(--ink);background:#fafafa}.nav-panel:focus-visible,.enter:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.panel-no{font:10px "DM Mono",monospace;color:#777}.panel-icon{position:absolute;right:15px;top:11px;font-size:32px;opacity:.14;filter:grayscale(1)}.panel-name{font:700 clamp(20px,2.3vw,28px)/1 "Space Grotesk",sans-serif;letter-spacing:-.06em;max-width:90%}.panel-desc{font:10px "DM Mono",monospace;color:#777;margin-top:8px}.panel-arrow{position:absolute;right:15px;bottom:13px;font-size:20px;transition:transform .2s}.nav-panel:hover .panel-arrow{transform:translate(3px,-3px)}
+.site-footer{display:flex;justify-content:space-between;gap:15px;border-top:2px solid var(--ink);margin-top:45px;padding-top:15px;font:10px "DM Mono",monospace;color:#777}#subpage{display:none;min-height:65vh}#subpage.active{display:block}#home.hidden{display:none}.back{border:2px solid var(--ink);background:#fff;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);font:10px "DM Mono",monospace;letter-spacing:.08em;cursor:pointer;margin-bottom:28px}.back:hover{background:var(--ink);color:#fff}.page-heading{border:var(--line);box-shadow:var(--shadow);padding:clamp(25px,5vw,60px);min-height:270px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.page-heading:after{content:"";position:absolute;right:7%;top:10%;width:170px;height:170px;border:3px solid #eee;border-radius:50%;box-shadow:0 0 0 13px #f8f8f8,0 0 0 26px #eee;pointer-events:none}.page-heading h2{font:700 clamp(44px,8vw,88px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.08em;margin:20px 0 0;position:relative;z-index:1}.page-heading p{font:11px "DM Mono",monospace;color:#777;margin:0}.page-empty{margin-top:28px;border:2px dashed #cfcfcf;padding:24px;color:#888;font:11px/1.7 "DM Mono",monospace;min-height:130px;display:flex;align-items:center}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:760px){#landing{grid-template-columns:1fr;grid-template-rows:54svh 46svh}.art-side{min-height:0;height:54svh;padding:20px}.manga-cover{width:min(70%,340px);height:46svh;max-height:410px;border-width:8px;box-shadow:9px 10px 0 var(--ink)}.title-side{min-height:0;height:46svh;align-items:center;text-align:center;padding:20px}h1{font-size:clamp(5rem,21vw,7rem);margin-bottom:30px}.site-shell{width:calc(100% - 30px);padding-top:18px}.hero{grid-template-columns:1fr;gap:17px}.hero-note{min-height:130px;transform:rotate(-.5deg)}.panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.nav-panel{min-height:150px;padding:14px}.nav-panel:nth-child(n){transform:none}.nav-panel:nth-child(2n){transform:rotate(.5deg)}.section-head{margin-top:40px}.page-heading{min-height:235px}.page-heading:after{right:-35px;top:22%;width:120px;height:120px}.site-footer{flex-wrap:wrap}}@media(max-width:380px){.panel-grid{gap:10px}.nav-panel{min-height:135px}.panel-name{font-size:19px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="landing"><section class="art-side" aria-label="Manga cover art"><div class="manga-cover"><img src="assets/photos/IMG_0630.jpeg" alt="Manga-inspired cover artwork"></div></section><section class="title-side"><h1>INDIE</h1><button class="enter" id="enter" type="button">Open the web ↗</button></section></main>
+<main id="site"><div class="site-shell"><header class="masthead"><div class="wordmark">INDIE WEB ✳</div><div class="edition">PERSONAL WEB / EST. 2026</div></header>
+<section id="home"><div class="hero"><div class="hero-copy"><p class="kicker">✳ welcome, internet wanderer</p><h2>A small place on the web, <em>made my own.</em></h2></div><aside class="hero-note"><span class="note-stamp">OPEN 24/7</span><div class="note-text">Not a brand. Just a corner of the internet.</div><span class="micro">SCROLL TO EXPLORE ↓</span></aside></div>
+<div class="section-head"><h3>Pick a chapter</h3><span>THE INDEX · 08 ENTRIES</span></div><nav class="panel-grid" aria-label="Main navigation">
+<button class="nav-panel" data-page="socials"><span class="panel-no">CH. 01 / LINKS</span><span class="panel-icon">↗</span><span><span class="panel-name">Socials</span><span class="panel-desc">find me elsewhere</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="projects"><span class="panel-no">CH. 02 / WORKS</span><span class="panel-icon">✳</span><span><span class="panel-name">Projects</span><span class="panel-desc">things i've made</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="updates"><span class="panel-no">CH. 03 / LOG</span><span class="panel-icon">✎</span><span><span class="panel-name">Updates</span><span class="panel-desc">notes from the desk</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="gallery"><span class="panel-no">CH. 04 / VISUALS</span><span class="panel-icon">▧</span><span><span class="panel-name">Gallery</span><span class="panel-desc">images & collections</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="favorites"><span class="panel-no">CH. 05 / PICKS</span><span class="panel-icon">♡</span><span><span class="panel-name">Favorites</span><span class="panel-desc">things i love</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="guestbook"><span class="panel-no">CH. 06 / VISITORS</span><span class="panel-icon">✉</span><span><span class="panel-name">Guestbook</span><span class="panel-desc">leave a little hello</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="about"><span class="panel-no">CH. 07 / PROFILE</span><span class="panel-icon">☻</span><span><span class="panel-name">About</span><span class="panel-desc">who's behind this</span></span><span class="panel-arrow">↗</span></button>
+<button class="nav-panel" data-page="links"><span class="panel-no">CH. 08 / EXTRAS</span><span class="panel-icon">⌘</span><span><span class="panel-name">Bookmarks</span><span class="panel-desc">useful corners online</span></span><span class="panel-arrow">↗</span></button>
+</nav></section>
+<section id="subpage" aria-live="polite"><button class="back" id="back" type="button">← BACK TO INDEX</button><div class="page-heading"><p id="page-kicker">CHAPTER 01 / PAGE</p><h2 id="page-title">Socials</h2></div><div class="page-empty">THIS PAGE IS A BLANK CANVAS FOR NOW.<br>MORE SOON ✳</div></section>
+<footer class="site-footer"><span>MADE ON THE INTERNET, FOR THE INTERNET.</span><span>✳ THANKS FOR STOPPING BY</span></footer></div></main>
+<script>(function(){const enter=document.getElementById("enter"),home=document.getElementById("home"),sub=document.getElementById("subpage"),title=document.getElementById("page-title"),kicker=document.getElementById("page-kicker"),back=document.getElementById("back");const pages={socials:["01","Socials"],projects:["02","Projects"],updates:["03","Updates"],gallery:["04","Gallery"],favorites:["05","Favorites"],guestbook:["06","Guestbook"],about:["07","About"],links:["08","Bookmarks"]};enter.addEventListener("click",()=>{document.body.classList.add("entered");window.scrollTo(0,0)});document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>{const [number,name]=pages[button.dataset.page];title.textContent=name;kicker.textContent="CHAPTER "+number+" / PAGE";home.classList.add("hidden");sub.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}));function goHome(){sub.classList.remove("active");home.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}back.addEventListener("click",goHome);document.addEventListener("keydown",event=>{if(event.key==="Escape"&&sub.classList.contains("active"))goHome()})})();</script>
+</body></html>
