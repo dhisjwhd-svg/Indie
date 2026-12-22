@@ -245,6 +245,23 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 }
 @media(prefers-reduced-motion:reduce){.interests-panel .tag{transition:none!important}.interests-panel .tag:hover{transform:none}}
 
+
+/* Moderated guestbook — warm paper guest notes */
+#guestbook .guestbook-intro{margin:0 0 12px;color:var(--muted,#806c5b);font:12px/1.65 var(--sans)}
+#guestbook .guestbook-form{display:grid;gap:9px;margin:12px 0 14px}
+#guestbook .guestbook-form label{display:grid;gap:5px;color:#76513d;font:700 10px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#guestbook .guestbook-form input,#guestbook .guestbook-form textarea{width:100%;box-sizing:border-box;border:1px solid #d9c2aa;border-radius:3px;background:#fffaf1;color:#49372c;padding:10px 11px;font:12px/1.5 var(--sans);outline:none}
+#guestbook .guestbook-form input:focus,#guestbook .guestbook-form textarea:focus{border-color:#a85a3c;box-shadow:0 0 0 3px rgba(168,90,60,.12)}
+#guestbook .guestbook-form textarea{min-height:82px;resize:vertical}
+#guestbook .guestbook-submit{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;border:1px solid #8f4b35;border-radius:3px;background:linear-gradient(135deg,#a95c40,#88432f);color:#fff8ed;padding:10px 12px;text-decoration:none;font:700 11px var(--sans);box-shadow:0 3px 0 rgba(90,48,32,.14);transition:transform .18s ease,filter .18s ease}
+#guestbook .guestbook-submit:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#guestbook .guestbook-fineprint{margin:0;color:#987d68;font:10px/1.55 var(--sans)}
+#guestbook .guestbook-list{display:grid;gap:9px;margin-top:13px}
+#guestbook .guest-note-card{padding:10px 11px;border:1px solid #e1cfb9;border-left:3px solid #b66b4c;background:#fffaf2;box-shadow:2px 3px 0 rgba(92,57,35,.06)}
+#guestbook .guest-note-card strong{display:block;margin-bottom:4px;color:#77442f;font:700 11px var(--serif)}
+#guestbook .guest-note-card p{margin:0;color:#59483c;font:12px/1.6 var(--sans);overflow-wrap:anywhere}
+#guestbook .guestbook-empty{margin:0;color:#927965;font:italic 11px/1.5 var(--serif)}
+
 </style>
 </head>
 <body>
@@ -270,7 +287,21 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
    <aside class="column right-column">
     <section class="manga-feature" id="gallery" aria-label="Manga artwork"><img src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/IMG_0689.jpeg" alt="Manga panel artwork"></section>
     <section class="panel"><div class="panel-head">socials <span>find me around</span></div><div class="panel-body social-links"><a class="social-button tiktok" href="https://www.tiktok.com/@moon.d.flower" target="_blank" rel="noopener"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 7.2a6.7 6.7 0 0 1-4.1-1.4v8.1a5.9 5.9 0 1 1-5.9-5.9c.4 0 .8 0 1.2.1v3.3a2.7 2.7 0 1 0 1.7 2.5V2.5h3.1c.2 2.1 1.8 3.8 4 4.1v.6Z"/></svg></span><span><strong>TikTok</strong><small>@moon.d.flower</small></span><span class="social-arrow">↗</span></a><a class="social-button instagram" href="https://www.instagram.com/moon.dflower/" target="_blank" rel="noopener"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span><strong>Instagram</strong><small>@moon.dflower</small></span><span class="social-arrow">↗</span></a></div></section>
-    <section class="panel" id="guestbook"><div class="panel-head">guestbook ✉</div><div class="panel-body"><p class="guest-note">Thanks for stopping by! Leave a little hello or share what you think.</p><p class="micro" id="copy-status" aria-live="polite" style="margin:8px 0 0">no glitter spam, just good vibes.</p></div></section>
+    <section class="panel" id="guestbook">
+     <div class="panel-head">guestbook ✉ <span>leave a little note</span></div>
+     <div class="panel-body">
+      <p class="guestbook-intro">A tiny page for kind hellos, thoughts, and little memories from your visit.</p>
+      <form class="guestbook-form" id="guestbook-form">
+       <label for="guestbook-name">Your name / nickname</label>
+       <input id="guestbook-name" name="name" type="text" maxlength="40" placeholder="what should i call you?" autocomplete="nickname" required>
+       <label for="guestbook-message">Your message</label>
+       <textarea id="guestbook-message" name="message" maxlength="500" placeholder="leave a little hello..." required></textarea>
+       <button class="guestbook-submit" type="submit">Send for review ↗</button>
+      </form>
+      <p class="guestbook-fineprint">Every note is reviewed before it appears here. Submitting opens GitHub, where you’ll need an account. Please don’t include private information; submissions are visible in the repository’s public moderation queue.</p>
+      <div class="guestbook-list" id="guestbook-list" aria-live="polite"><p class="guestbook-empty">Loading approved notes…</p></div>
+     </div>
+    </section>
    </aside>
   </div>
   <footer class="footer">LIKHA · an independent web space · made with ♡ <a href="#home">back to the top ↑</a></footer>
@@ -280,7 +311,36 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 (()=>{"use strict";
  const enter=document.getElementById("enter-button");
  enter.addEventListener("click",()=>{document.body.classList.add("entered");document.title="LIKHA — a little corner of the internet";window.scrollTo({top:0,behavior:"instant"});});
-const navLinks=[...document.querySelectorAll(".nav-list a")];
+const guestForm=document.getElementById("guestbook-form");
+ const guestList=document.getElementById("guestbook-list");
+ if(guestForm){
+  guestForm.addEventListener("submit",event=>{
+   event.preventDefault();
+   const name=document.getElementById("guestbook-name").value.trim().slice(0,40);
+   const message=document.getElementById("guestbook-message").value.trim().slice(0,500);
+   if(!name||!message)return;
+   const title=encodeURIComponent("[Guestbook] "+name);
+   const body=encodeURIComponent("### Name / nickname\n"+name+"\n\n### Message\n"+message+"\n\n---\nSubmitted through the LIKHA guestbook.");
+   window.open("https://github.com/dhisjwhd-svg/Indie/issues/new?template=guestbook.yml&title="+title+"&body="+body,"_blank","noopener");
+  });
+ }
+ if(guestList){
+  fetch("guestbook.json",{cache:"no-store"})
+   .then(response=>{if(!response.ok)throw new Error("Could not load notes");return response.json()})
+   .then(notes=>{
+    guestList.replaceChildren();
+    const approved=Array.isArray(notes)?notes.filter(note=>note&&note.approved===true&&typeof note.name==="string"&&typeof note.message==="string"):[];
+    if(!approved.length){const empty=document.createElement("p");empty.className="guestbook-empty";empty.textContent="No notes on the page just yet — yours could be the first ✧";guestList.append(empty);return;}
+    approved.slice(0,30).forEach(note=>{
+     const card=document.createElement("article");card.className="guest-note-card";
+     const author=document.createElement("strong");author.textContent=note.name.slice(0,40);
+     const message=document.createElement("p");message.textContent=note.message.slice(0,500);
+     card.append(author,message);guestList.append(card);
+    });
+   })
+   .catch(()=>{guestList.textContent="The guestbook notes are taking a little nap. Please try again later.";});
+ }
+ const navLinks=[...document.querySelectorAll(".nav-list a")];
  const sections=navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
