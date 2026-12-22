@@ -142,7 +142,29 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 
 
 
-\n/* Currently into — little interest-label collection */\n.interests-panel .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.interests-panel .panel-head span{font:9px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:none}\n.interests-panel .panel-body{padding:13px 12px 11px;background:linear-gradient(135deg,rgba(255,252,244,.7),rgba(239,230,211,.35))}\n.interest-tags{display:flex;flex-wrap:wrap;gap:7px}\n.interests-panel .tag{display:inline-flex;align-items:center;min-height:29px;margin:0;padding:6px 10px 6px 23px;border:1px solid #c6cdb9;border-radius:3px;background:linear-gradient(135deg,#f0f1e9,#e2e9dc);color:#53634d;font:10px var(--mono);letter-spacing:.025em;box-shadow:0 2px 0 rgba(80,98,74,.09);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}\n.interests-panel .tag:before{left:8px;color:#899879;font-size:10px}\n.interests-panel .tag:nth-child(2n){background:linear-gradient(135deg,#f5e9df,#eee0d2);border-color:#d7c0aa;color:#815e4b}\n.interests-panel .tag:nth-child(2n):before{color:#b17a61}\n.interests-panel .tag:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 4px 0 rgba(80,98,74,.1);border-color:#a9b99f}\n.interest-note{margin:12px 1px 0;padding-top:9px;border-top:1px dashed #d4c2a8;color:#927e6b;font:9px var(--mono);letter-spacing:.045em}\n@media(max-width:520px){.interests-panel .panel-head span{font-size:8px}.interests-panel .tag{min-height:27px;font-size:9px;padding-right:8px}}\n</style>
+\n/* Currently into — little interest-label collection */\n.interests-panel .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.interests-panel .panel-head span{font:9px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:none}\n.interests-panel .panel-body{padding:13px 12px 11px;background:linear-gradient(135deg,rgba(255,252,244,.7),rgba(239,230,211,.35))}\n.interest-tags{display:flex;flex-wrap:wrap;gap:7px}\n.interests-panel .tag{display:inline-flex;align-items:center;min-height:29px;margin:0;padding:6px 10px 6px 23px;border:1px solid #c6cdb9;border-radius:3px;background:linear-gradient(135deg,#f0f1e9,#e2e9dc);color:#53634d;font:10px var(--mono);letter-spacing:.025em;box-shadow:0 2px 0 rgba(80,98,74,.09);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}\n.interests-panel .tag:before{left:8px;color:#899879;font-size:10px}\n.interests-panel .tag:nth-child(2n){background:linear-gradient(135deg,#f5e9df,#eee0d2);border-color:#d7c0aa;color:#815e4b}\n.interests-panel .tag:nth-child(2n):before{color:#b17a61}\n.interests-panel .tag:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 4px 0 rgba(80,98,74,.1);border-color:#a9b99f}\n.interest-note{margin:12px 1px 0;padding-top:9px;border-top:1px dashed #d4c2a8;color:#927e6b;font:9px var(--mono);letter-spacing:.045em}\n@media(max-width:520px){.interests-panel .panel-head span{font-size:8px}.interests-panel .tag{min-height:27px;font-size:9px;padding-right:8px}}\n
+/* Currently into — refined scrapbook shelf */
+.interests-panel{position:relative;overflow:hidden;border-color:#cbb99e;background:#fbf6eb;box-shadow:3px 4px 0 rgba(104,82,61,.12)}
+.interests-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#89977d,#c9a88c,#89977d);z-index:2}
+.interests-panel .panel-head{position:relative;padding-left:15px;background:linear-gradient(100deg,#e9d7c1,#f0e5d5 72%,#e6d7c3);border-bottom:1px solid #cfb99e;font-size:11px;letter-spacing:.105em;text-transform:uppercase}
+.interests-panel .panel-head:after{content:"✳";color:#9b8069;font-size:12px;margin-left:auto}
+.interests-panel .panel-head span{margin-left:auto;white-space:nowrap;font-size:8px;letter-spacing:.08em;color:#947e69}
+.interests-panel .panel-body{position:relative;padding:15px 13px 12px;background:radial-gradient(ellipse at 100% 0%,rgba(205,190,160,.16),transparent 55%),#fcf8ef}
+.interest-tags{gap:8px;align-items:center}
+.interests-panel .tag{position:relative;isolation:isolate;min-height:31px;padding:7px 11px 7px 25px;border-radius:2px;background:linear-gradient(145deg,#f1f2e9,#e4eadd);border:1px solid #c0cbb7;color:#53634d;font-size:9px;font-weight:600;letter-spacing:.055em;box-shadow:0 2px 0 rgba(75,91,68,.12);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,filter .22s ease}
+.interests-panel .tag:before{content:"";left:9px;top:50%;width:6px;height:6px;border:1px solid #829477;border-radius:50%;background:#aab99e;box-shadow:0 0 0 2px rgba(137,151,125,.12);transform:translateY(-50%)}
+.interests-panel .tag:nth-child(2){background:linear-gradient(145deg,#f7ece2,#f0dfd1);border-color:#dcc3ad;color:#855d4c}
+.interests-panel .tag:nth-child(2):before{border-color:#b37c63;background:#c58d72}
+.interests-panel .tag:nth-child(3){background:linear-gradient(145deg,#f3eadb,#eadfc9);border-color:#d6c5a7;color:#786449}
+.interests-panel .tag:nth-child(3):before{border-color:#aa916b;background:#c6ad83}
+.interests-panel .tag:nth-child(4){background:linear-gradient(145deg,#edf0e8,#dfe7db)}
+.interests-panel .tag:nth-child(5){background:linear-gradient(145deg,#f5e9df,#eddfd2);border-color:#d9c2ae;color:#805d4c}
+.interests-panel .tag:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 5px 0 rgba(75,91,68,.12);filter:saturate(1.08)}
+.interest-note{display:flex;align-items:center;gap:8px;margin:14px 1px 0;padding-top:10px;border-top:1px dashed #d3c1a8;color:#927d69;font-size:8px;letter-spacing:.09em;text-transform:uppercase}
+.interest-note:before{content:"✧";font-size:12px;color:#a57b61}
+@media(max-width:520px){.interests-panel .panel-head{font-size:10px}.interests-panel .panel-head span{font-size:7px}.interest-tags{gap:7px}.interests-panel .tag{min-height:29px;font-size:8px;padding-left:22px}}
+@media(prefers-reduced-motion:reduce){.interests-panel .tag{transition:none}.interests-panel .tag:hover{transform:none}}
+</style>
 </head>
 <body>
 <main id="landing">
