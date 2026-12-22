@@ -119,6 +119,42 @@ h1{color:#a94f32;text-shadow:2px 3px 0 rgba(91,42,25,.12);margin:0 0 2.5rem;font
 .welcome-actions .welcome-no:hover{background:#eadcc9}
 @keyframes welcomeFade{from{opacity:0}to{opacity:1}}
 
+/* Refined compact radio proportions */
+.radio-wrap{width:min(100%,360px);margin:68px 0 32px 7px;transform:rotate(-.2deg)}
+.radio-label{font-size:9px;margin:0 0 8px 4px;letter-spacing:.2em}
+.vintage-radio{padding:12px 13px 11px;border-radius:8px;box-shadow:inset 0 2px 2px rgba(255,255,255,.65),inset 0 -4px 8px rgba(48,30,14,.22),5px 6px 0 #28231d,0 10px 20px rgba(0,0,0,.11)}
+.radio-top{margin-bottom:8px}
+.radio-brand{font-size:12px;letter-spacing:.17em}
+.radio-status{font-size:7px}
+.radio-face{grid-template-columns:minmax(0,1fr) 82px;gap:10px;padding:9px}
+.radio-frequency{font-size:8px;margin-bottom:6px}
+.radio-window{height:27px}
+.radio-station{font-size:9px;margin-top:5px}
+.radio-speaker{height:65px}
+.radio-controls{gap:7px;margin-top:10px;padding:7px 7px}
+.radio-transport{gap:4px}
+.radio-button{width:29px;height:27px;font-size:12px}
+.radio-button.main{width:34px;height:31px;font-size:15px}
+.radio-track{padding-left:2px}
+.radio-track strong{font-size:11px}
+.radio-track span{font-size:8px;letter-spacing:.07em}
+.radio-knob{width:26px;height:26px}
+.radio-progress{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px;margin-top:9px;font-size:8px}
+.radio-extras{margin-top:7px;font-size:8px}
+.radio-volume{width:102px;gap:6px}
+.radio-bottom{margin-top:8px;font-size:7px}
+@media(max-width:700px){
+ .radio-wrap{width:min(100%,340px);margin:68px auto 30px}
+ .radio-face{grid-template-columns:minmax(0,1fr) 76px;gap:8px;padding:8px}
+ .radio-speaker{height:61px}
+ .radio-controls{gap:6px}
+ .radio-button{width:28px;height:26px}
+ .radio-button.main{width:33px;height:30px}
+ .radio-track strong{font-size:10px}
+ .radio-track span{font-size:7px}
+ .radio-volume{width:94px}
+}
+
 </style>
 </head>
 <body>
