@@ -377,7 +377,7 @@ body.niches-open{overflow:hidden!important}
 
   <section class="panel my-niches-full" id="my-niches" aria-label="My Niches collection" aria-hidden="true">
    <div class="panel-head"><span>My Niches</span><button class="niches-close" id="niches-close" type="button" aria-label="Return to Indie homepage">← Back to Indie</button></div>
-   <iframe class="my-niches-frame" id="my-niches-frame" src="about:blank" title="My Niches collection" loading="eager" scrolling="no"></iframe>
+   <iframe class="my-niches-frame" id="my-niches-frame" src="./my-niches/Welcome/" title="My Niches collection" loading="eager"></iframe>
   </section>
   <footer class="footer">LIKHA · an independent corner of the internet · made with ♡ <a class="back-to-top" href="#site">back to the top ↑</a></footer>
  </div>
@@ -438,19 +438,7 @@ body.niches-open{overflow:hidden!important}
  nichesClose.addEventListener("click",closeNiches);
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nichesPanel.classList.contains("is-open"))closeNiches();});
 
- // Render the archive as an inline document; Indie stays the only page URL.
- fetch("./my-niches/Welcome/index.html",{cache:"no-cache"})
-  .then(response=>{if(!response.ok)throw new Error("Archive could not be loaded");return response.text();})
-  .then(archive=>{
-   const baseTag='<base href="'+new URL("./my-niches/Welcome/",location.href).href+'">';
-   archive=archive.replace("<head>","<head>"+baseTag);
-   archive=archive.replace('<link rel="canonical" href="https://dhisjwhd-svg.github.io/Indie/my-niches/Welcome/">','<link rel="canonical" href="https://dhisjwhd-svg.github.io/Indie/">');
-   nichesFrame.srcdoc=archive;
-  })
-  .catch(error=>{
-   console.error("My Niches failed to load:",error);
-   nichesFrame.srcdoc='<main style="font:14px system-ui;padding:24px;color:#333">My Niches could not load. Please refresh the Indie homepage.</main>';
-  });
+ // Load the real archive document so its own stylesheet, scripts, assets, and page interactions run normally.
  window.addEventListener("message",event=>{
   if(event.source!==nichesFrame.contentWindow || event.origin!==window.location.origin)return;
   const height=Number(event.data&&event.data.myNichesHeight);
