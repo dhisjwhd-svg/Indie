@@ -356,7 +356,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
    <section class="column main-column">
     <section class="panel profile-card" id="about"><div class="panel-head">Profile</div><div class="panel-body"><img class="profile-art" src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/anime-maid-style-profile-portrait.jpg?v=2" alt="Profile picture"><h2 class="profile-name">bunii</h2></div></section>
     <section class="panel" id="updates"><div class="panel-head">The little update log <span>Recent notes</span></div><div class="panel-body"><h2 class="section-title">What's new?</h2><article class="update"><div class="update-date">22 · 12 · 2026</div><p>I’ve given this space a fresh look: a scrapbook-inspired homepage with warm paper tones, small panels, and plenty of room to grow.</p></article><article class="update"><div class="update-date">A NOTE</div><p>This site is always a work in progress. New ideas, details, and experiments will find their way here over time.</p></article></div></section>
-    <section class="panel" id="projects"><div class="panel-head">Things I’ve been making <span>✦</span></div><div class="panel-body"><div class="feature-grid"><a class="feature" href="https://dhisjwhd-svg.github.io/LUMIO-OS/" target="_blank" rel="noopener"><span class="feature-icon">▣</span><strong>Lumio OS ↗</strong><span>A browser-based desktop with its own launcher, app hub, and modular features.</span></a><a class="feature" href="https://dhisjwhd-svg.github.io/Niche/Welcome/" target="_blank" rel="noopener"><span class="feature-icon">✿</span><strong>My Niches ↗</strong><span>A personal archive of music, games, manga, books, instruments, and other creative interests.</span></a></div></div></section>
+    <section class="panel" id="projects"><div class="panel-head">Things I’ve been making <span>✦</span></div><div class="panel-body"><div class="feature-grid"><a class="feature" href="https://dhisjwhd-svg.github.io/LUMIO-OS/" target="_blank" rel="noopener"><span class="feature-icon">▣</span><strong>Lumio OS ↗</strong><span>A browser-based desktop with its own launcher, app hub, and modular features.</span></a><a class="feature" href="#my-niches"><span class="feature-icon">✿</span><strong>My Niches ↗</strong><span>A personal archive of music, games, manga, books, instruments, and other creative interests.</span></a></div></div></section>
    </section>
    <aside class="column right-column">
     <section class="manga-feature" id="gallery" aria-label="Manga artwork"><img src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/cozy-bear-eating-ramen.jpeg" alt="Cozy bear ramen illustration"></section>
@@ -367,7 +367,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 
   <section class="panel my-niches-full" id="my-niches" aria-label="My Niches collection">
    <div class="panel-head">My Niches <span>Everything in one place</span></div>
-   <iframe class="my-niches-frame" id="my-niches-frame" src="./my-niches/Welcome/" title="My Niches collection" loading="eager" scrolling="no"></iframe>
+   <iframe class="my-niches-frame" id="my-niches-frame" src="about:blank" title="My Niches collection" loading="eager" scrolling="no"></iframe>
   </section>
   <footer class="footer">LIKHA · an independent corner of the internet · made with ♡ <a class="back-to-top" href="#site">back to the top ↑</a></footer>
  </div>
@@ -410,8 +410,21 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
  }
 
  const nichesFrame=document.getElementById("my-niches-frame");
+ // Render the archive as an inline document; Indie stays the only page URL.
+ fetch("./my-niches/Welcome/index.html",{cache:"no-cache"})
+  .then(response=>{if(!response.ok)throw new Error("Archive could not be loaded");return response.text();})
+  .then(archive=>{
+   const baseTag='<base href="'+new URL("./my-niches/Welcome/",location.href).href+'">';
+   archive=archive.replace("<head>","<head>"+baseTag);
+   archive=archive.replace('<link rel="canonical" href="https://dhisjwhd-svg.github.io/Indie/my-niches/Welcome/">','<link rel="canonical" href="https://dhisjwhd-svg.github.io/Indie/">');
+   nichesFrame.srcdoc=archive;
+  })
+  .catch(error=>{
+   console.error("My Niches failed to load:",error);
+   nichesFrame.srcdoc='<main style="font:14px system-ui;padding:24px;color:#333">My Niches could not load. Please refresh the Indie homepage.</main>';
+  });
  window.addEventListener("message",event=>{
-  if(event.origin!==window.location.origin || event.source!==nichesFrame.contentWindow)return;
+  if(event.source!==nichesFrame.contentWindow || event.origin!==window.location.origin)return;
   const height=Number(event.data&&event.data.myNichesHeight);
   if(Number.isFinite(height)&&height>0&&height<30000)nichesFrame.style.height=Math.ceil(height)+"px";
  });
