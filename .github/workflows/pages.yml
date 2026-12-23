@@ -1,4 +1,5 @@
 name: Deploy LIKHA Indie
+# Publish the latest main branch on every push.
 
 on:
   push:
