@@ -45,4 +45,19 @@
 </section>
 </main>
 <script src="./assets/js/main.js?v=20261221-no-afterpages"></script>
+
+<script>
+(()=> {
+ const sendHeight=()=>{
+  const height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+  parent.postMessage({myNichesHeight:height},"*");
+ };
+ addEventListener("load",sendHeight);
+ addEventListener("resize",sendHeight);
+ if("ResizeObserver" in window)new ResizeObserver(sendHeight).observe(document.body);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sendHeight);
+ setTimeout(sendHeight,300);
+ setTimeout(sendHeight,1200);
+})();
+</script>
 </body></html>
