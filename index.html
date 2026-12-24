@@ -339,74 +339,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 </style>
 
 
-<style id="test-page-styles">
-/* TEST — a separate full-screen webcore page */
-.test-entry{margin:18px 0 8px}
-.test-entry .panel-body{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.test-entry p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
-.test-open{border:1px solid var(--ink);background:var(--ink);color:#fffaf0;padding:10px 16px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
-.test-open:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--rust2)}
-#test-page{display:none;position:fixed;inset:0;z-index:10001;overflow:auto;background:#090a08;color:#b7ff45;font-family:"DM Mono",monospace}
-#test-page.is-open{display:block;animation:testFadeIn .35s ease both}
-@keyframes testFadeIn{from{opacity:0}to{opacity:1}}
-.test-site{min-height:100%;position:relative;isolation:isolate;padding:0 0 26px;background:#080908}
-.test-site:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.48)),url("https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/retro-tech-flatlay.jpeg") center/cover;filter:grayscale(1) brightness(.62);transform:scale(1.02)}
-.test-site:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 100%)}
-.test-header{min-height:clamp(112px,12vw,180px);padding:24px clamp(22px,11.5vw,220px);display:flex;align-items:center;justify-content:space-between;gap:28px;background:#020302;border-bottom:1px solid rgba(183,255,69,.08)}
-.test-brand{font:700 clamp(20px,2.2vw,34px)/1.2 "DM Mono",monospace;letter-spacing:.05em;color:#b7ff45;white-space:nowrap;text-shadow:0 0 16px rgba(183,255,69,.14)}
-.test-brand span{font-size:1.2em}
-.test-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,38px);padding:15px 20px;border:2px solid #aaff39;border-radius:19px;box-shadow:0 0 0 1px rgba(170,255,57,.12),0 0 20px rgba(170,255,57,.05)}
-.test-nav a{color:#d0ff80;text-decoration:none;font-size:10px;white-space:nowrap;transition:color .2s,text-shadow .2s}
-.test-nav a:hover{color:#fff;text-shadow:0 0 9px #aaff39}
-.test-back{position:absolute;top:calc(clamp(112px,12vw,180px) + 14px);left:clamp(12px,2vw,30px);z-index:3;border:1px solid rgba(183,255,69,.5);background:rgba(0,0,0,.72);color:#c8ff72;padding:8px 11px;font:9px "DM Mono",monospace;cursor:pointer}
-.test-columns{width:min(1510px,calc(100% - 48px));margin:22px auto 0;display:grid;grid-template-columns:minmax(235px,.86fr) minmax(390px,1.28fr) minmax(255px,.86fr);gap:clamp(14px,1.6vw,30px);align-items:start}
-.test-left,.test-center,.test-right{min-width:0}
-.test-profile{min-height:650px;padding:22px 20px;background:rgba(0,0,0,.82);border:1px solid rgba(183,255,69,.05);border-radius:0 0 17px 17px;box-shadow:0 18px 35px rgba(0,0,0,.38);color:#b7ff45}
-.test-avatar{width:48px;height:48px;float:left;margin:0 12px 10px 0;border-radius:50%;object-fit:cover;border:1px solid #b7ff45}
-.test-greeting{font:700 14px "DM Mono",monospace;margin:9px 0 22px;color:#b7ff45}
-.test-small{font-size:10px;color:#a5b18d}
-.test-profile p{font-size:11px;line-height:1.52;color:#b7ff45;margin:14px 0}
-.test-profile a{color:#e58aa8}
-.test-audio{width:100%;margin:8px 0 13px;accent-color:#b7ff45}
-.test-subhead{font:700 12px "DM Mono",monospace;color:#b7ff45;margin:22px 0 9px}
-.test-chat{height:135px;background:#f3f3ef;color:#555;padding:8px;overflow:hidden;font:11px Arial,sans-serif;border:1px solid #aaa}
-.test-chat p{color:#555;margin:4px 0 12px;line-height:1.3}
-.test-poll{font-size:10px;color:#d8e9c0;line-height:2}
-.test-center{padding:18px;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(194,157,177,.72);box-shadow:0 14px 36px rgba(0,0,0,.3)}
-.test-board{padding:17px 16px 14px;background:#c99a62;border:7px solid #e7c28f;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(82,48,20,.35),0 5px 12px rgba(0,0,0,.25)}
-.test-board h2{text-align:center;margin:0 0 16px;color:#21180e;font:700 15px "DM Mono",monospace}
-.test-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.test-note{min-height:185px;padding:10px 7px;background:repeating-linear-gradient(0deg,#fffdf1 0 25px,#c9d9dc 26px 27px);border:1px solid #b9b7a8;border-radius:5px;text-align:center;color:#241e1a;box-shadow:0 3px 6px rgba(0,0,0,.2);font-size:10px;line-height:1.4}
-.test-note strong{display:block;margin:4px 0 12px;font-size:11px}
-.test-note img{width:100%;height:70px;object-fit:cover;border:2px solid white;box-shadow:0 2px 4px #777}
-.test-note em{display:block;margin-top:8px;color:#9b4667}
-.test-stamps{display:flex;gap:6px;align-items:center;overflow:hidden;padding:10px 4px 14px}
-.test-stamps span{padding:5px 8px;background:#f2d7a6;color:#382a20;font:9px Arial,sans-serif;white-space:nowrap;border:1px solid rgba(0,0,0,.2)}
-.test-blog{background:rgba(29,25,28,.55);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.13)}
-.test-blog h2{margin:0;padding:18px;text-align:center;background:rgba(50,43,48,.55);color:#b7ff45;font:700 16px "DM Mono",monospace}
-.test-posts{max-height:345px;overflow:auto;padding:14px 17px;color:#e8e3df;font:10px/1.6 "DM Mono",monospace}
-.test-post{padding:0 0 17px;margin-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.18)}
-.test-post strong{color:#b7ff45}
-.test-right{display:grid;gap:16px}
-.test-player{overflow:hidden;border-radius:17px;background:rgba(78,89,65,.92);color:#eee;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:14px}
-.test-player-top{display:flex;gap:13px;align-items:center;padding:0 0 14px}
-.test-cover{width:88px;height:88px;object-fit:cover;border-radius:7px}
-.test-player h3{margin:0 0 5px;font:700 17px Arial,sans-serif}
-.test-player small{color:#d1d5c7;font:11px Arial,sans-serif}
-.test-track{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid rgba(255,255,255,.1);font:11px Arial,sans-serif;color:#e4e6df}
-.test-monitor{padding:13px 13px 10px;background:linear-gradient(145deg,#62696b,#292d30);border:1px solid #7d8281;box-shadow:0 12px 26px rgba(0,0,0,.4);color:#ddd;text-align:center}
-.test-monitor-label{font:700 11px Arial,sans-serif;letter-spacing:.12em;margin-bottom:8px}
-.test-screen{position:relative;aspect-ratio:16/10;background:#111;overflow:hidden;border:7px solid #181b1c;border-radius:9px}
-.test-screen img{width:100%;height:100%;object-fit:cover;opacity:.82}
-.test-screen:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:white;font:38px Arial,sans-serif;text-shadow:0 2px 12px #000}
-.test-controls{height:29px;margin:0 10px;background:linear-gradient(#35393a,#181a1b);border:1px solid #555;border-radius:0 0 5px 5px}
-.test-socials{width:min(1510px,calc(100% - 48px));margin:25px auto 0;display:flex;justify-content:space-around;gap:16px;color:#b7ff45;font-size:23px}
-.test-socials a{color:inherit;text-decoration:none;transition:transform .2s,text-shadow .2s}
-.test-socials a:hover{transform:translateY(-4px);text-shadow:0 0 14px #b7ff45}
-@media(max-width:1050px){.test-header{padding:22px 30px;flex-wrap:wrap}.test-columns{grid-template-columns:minmax(210px,.8fr) minmax(330px,1.2fr)}.test-right{grid-column:1/-1;grid-template-columns:1fr 1fr}.test-profile{min-height:570px}}
-@media(max-width:700px){.test-header{min-height:0;padding:22px 16px;justify-content:center}.test-brand{width:100%;text-align:center}.test-nav{width:100%;gap:12px;flex-wrap:wrap;padding:12px}.test-nav a{font-size:9px}.test-back{position:sticky;top:8px;margin:10px 0 0 12px}.test-columns{width:calc(100% - 24px);margin-top:12px;grid-template-columns:1fr;gap:13px}.test-profile{min-height:0;border-radius:12px}.test-center{padding:11px}.test-notes{grid-template-columns:repeat(2,minmax(0,1fr))}.test-note{min-height:155px}.test-right{grid-column:auto;grid-template-columns:1fr}.test-player{max-width:none}.test-socials{width:calc(100% - 28px);margin-top:18px;flex-wrap:wrap}.test-socials a{padding:7px}.test-columns{max-width:520px}}
-@media(prefers-reduced-motion:reduce){#test-page.is-open{animation:none}}
-</style>
+
 <style id="niches-fullscreen-styles">
 .my-niches-full{display:none}
 .my-niches-full.is-open{display:flex!important;position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;overflow:hidden!important;flex-direction:column!important;isolation:isolate}
@@ -450,54 +383,6 @@ body.niches-open{overflow:hidden!important}
 
   <section class="panel my-niches-full" id="my-niches" aria-label="My Niches collection" aria-hidden="true">
    <iframe class="my-niches-frame" id="my-niches-frame" src="./my-niches/Welcome/" title="My Niches collection" loading="eager"></iframe>
-  </section>
-
-  <section class="panel test-entry" aria-label="Test page">
-   <div class="panel-head">Test <span>A separate little experiment</span></div>
-   <div class="panel-body"><p>A new page inspired by the dark, neon-green personal-web layout.</p><button class="test-open" id="open-test-page" type="button">Enter Test ↗</button></div>
-  </section>
-  <section id="test-page" aria-hidden="true">
-   <div class="test-site">
-    <header class="test-header">
-     <div class="test-brand">indie's web <span>✿ + ✧</span></div>
-     <nav class="test-nav" aria-label="Test page navigation"><a href="#test-home">home</a><a href="#test-board">bulletin</a><a href="#test-blog">blog</a><a href="#test-player">radio</a><a href="#test-video">videos</a><a href="#test-links">links</a></nav>
-    </header>
-    <button class="test-back" id="close-test-page" type="button">← back to indie</button>
-    <main class="test-columns" id="test-home">
-     <aside class="test-left">
-      <section class="test-profile">
-       <img class="test-avatar" src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/anime-maid-style-profile-portrait.jpg?v=2" alt="">
-       <div class="test-greeting">hello! (｡•̀ᴗ-)✧</div><div class="test-small">✧ ONLINE · INDIE WEBSPACE</div>
-       <p>my name is moon and this is my little corner of the internet. i make websites, collect ideas, explore games and manga, and enjoy finding interesting things around the web.</p>
-       <p>this page is a small experiment inspired by personal websites, old web layouts, and the fun of making the internet feel personal.</p>
-       <p>take a look around, stay a little while, and explore whatever catches your eye.</p>
-       <audio class="test-audio" controls preload="none"></audio>
-       <div class="test-small"><a href="#test-links">webrings</a> · <a href="#test-links">guestbook</a></div>
-       <h3 class="test-subhead">chatbox!</h3><div class="test-chat"><p><b>visitor</b><br>hello! welcome to the little test page ✿</p><p><b>another visitor</b><br>love the old-web atmosphere!</p><p><b>visitor</b><br>leave a note and explore around.</p></div>
-       <h3 class="test-subhead">what are you exploring?</h3><div class="test-poll">◉ games　◯ manga　◯ music　◯ websites</div>
-      </section>
-     </aside>
-     <section class="test-center">
-      <section class="test-board" id="test-board"><h2>[bulletin board]</h2><div class="test-notes">
-       <article class="test-note"><strong>little corner</strong><img src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/cozy-bear-eating-ramen.jpeg" alt=""><em>✧ welcome in ✧</em></article>
-       <article class="test-note"><strong>watch & explore</strong><em>games ♡</em><br>manga<br>websites<br>little discoveries</article>
-       <article class="test-note"><strong>misc pages</strong><br>links!<br>projects<br>collections<br>guestbook</article>
-       <article class="test-note"><strong>currently into...</strong><img src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/tumblr_4a73d7d31b0e1ae26f0494c7f07b3ce0_242f6a63_100.webp" alt=""><em>retro + modern tech</em></article>
-      </div></section>
-      <div class="test-stamps"><span>✿ personal web</span><span>best viewed with curiosity</span><span>made by moon</span></div>
-      <section class="test-blog" id="test-blog"><h2>/microblog</h2><div class="test-posts">
-       <article class="test-post"><strong>moon 2026/12/24</strong><br>i wanted to make a little corner that feels like an old personal website. this is a place for experiments, discoveries, and random things worth keeping.</article>
-       <article class="test-post"><strong>moon 2026/12/23</strong><br>working on indie and collecting ideas for what this little space could become. slowly adding details and making everything feel more like home.</article>
-       <article class="test-post"><strong>moon 2026/12/22</strong><br>the best part of having a personal site is being able to make it completely your own. no algorithm, just a tiny space on the web.</article>
-      </div></section>
-     </section>
-     <aside class="test-right">
-      <section class="test-player" id="test-player"><div class="test-player-top"><img class="test-cover" src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/retro-tech-flatlay.jpeg" alt=""><div><h3>radio indie ♫</h3><small>a little listening corner</small></div></div><div class="test-track"><span>01　a quiet afternoon</span><span>03:17</span></div><div class="test-track"><span>02　window lights</span><span>03:19</span></div><div class="test-track"><span>03　somewhere online</span><span>03:14</span></div><div class="test-track"><span>04　after the rain</span><span>02:40</span></div></section>
-      <section class="test-monitor" id="test-video"><div class="test-monitor-label">#indietube</div><div class="test-screen"><img src="https://raw.githubusercontent.com/dhisjwhd-svg/Indie/main/assets/photos/cozy-bear-eating-ramen.jpeg" alt="Featured illustration"></div><div class="test-controls"></div><small>SONY · PERSONAL VIDEO ARCHIVE</small></section>
-     </aside>
-    </main>
-    <nav class="test-socials" id="test-links" aria-label="Social links"><a href="https://www.instagram.com/moon.dflower/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@moon.d.flower" target="_blank" rel="noopener" aria-label="TikTok">♪</a><a href="#test-home" aria-label="Home">▶</a><a href="#test-board" aria-label="Bulletin">✳</a><a href="#test-blog" aria-label="Microblog">✧</a><a href="#test-player" aria-label="Radio">◉</a></nav>
-   </div>
   </section>
 
   <footer class="footer">LIKHA · an independent corner of the internet · made with ♡ <a class="back-to-top" href="#site">back to the top ↑</a></footer>
@@ -565,24 +450,6 @@ body.niches-open{overflow:hidden!important}
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nichesPanel.classList.contains("is-open"))closeNiches();});
  window.addEventListener("message",event=>{if(event.origin===window.location.origin&&event.data?.type==="likha-close-niches")closeNiches();});
 
-
- const testPage=document.getElementById("test-page");
- const openTest=document.getElementById("open-test-page");
- const closeTest=document.getElementById("close-test-page");
- const showTest=()=>{
-  testPage.classList.add("is-open");
-  testPage.setAttribute("aria-hidden","false");
-  document.body.style.overflow="hidden";
-  window.scrollTo({top:0,left:0,behavior:"instant"});
- };
- const hideTest=()=>{
-  testPage.classList.remove("is-open");
-  testPage.setAttribute("aria-hidden","true");
-  document.body.style.overflow="";
- };
- openTest.addEventListener("click",showTest);
- closeTest.addEventListener("click",hideTest);
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&testPage.classList.contains("is-open"))hideTest();});
 
  // The iframe owns its own scrolling. Keep it fitted to the full-screen panel.
 })();
