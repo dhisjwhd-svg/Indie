@@ -437,6 +437,7 @@ body.niches-open{overflow:hidden!important}
  document.querySelectorAll('a[href="#my-niches"]').forEach(link=>link.addEventListener("click",openNiches));
  nichesClose.addEventListener("click",closeNiches);
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nichesPanel.classList.contains("is-open"))closeNiches();});
+ window.addEventListener("message",event=>{if(event.origin===window.location.origin&&event.data?.type==="likha-close-niches")closeNiches();});
 
  // The iframe owns its own scrolling. Keep it fitted to the full-screen panel.
 })();
